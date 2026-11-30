@@ -152,8 +152,59 @@ function focusRange() {
   state.viewer.zoomTo(sel, 500);
   state.viewer.render();
 }
+function parseZoomPositions(input) {
+  const positions=new Set();
+  for (const part of input.split(',')) {
+    const match=part.trim().match(/^(\d+)(?:\s*[-–]\s*(\d+))?$/);
+    if (!match) throw new Error('Enter positions or ranges separated by commas, for example 61, 1650-1700.');
+    const start=Number(match[1]), end=match[2] === undefined ? start : Number(match[2]);
+    if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start<1 || end>1863 || start>end) {
+      throw new Error('Use human BRCA1 positions from 1 to 1863, with each range in increasing order.');
+    }
+    for (let position=start;position<=end;position++) positions.add(position);
+  }
+  return [...positions].sort((a,b)=>a-b);
+}
+function formatPositions(positions) {
+  const ranges=[];
+  for (const position of positions) {
+    const last=ranges[ranges.length-1];
+    if (last && position===last[1]+1) last[1]=position;
+    else ranges.push([position,position]);
+  }
+  return ranges.map(([start,end])=>start===end ? `${start}` : `${start}–${end}`).join(', ');
+}
+function clearZoomStatus() {
+  $('zoom-status').textContent='';
+  $('zoom-status').classList.remove('warning');
+}
+function zoomToPositions(input) {
+  const status=$('zoom-status');
+  let positions;
+  try { positions=parseZoomPositions(input); }
+  catch (error) { status.textContent=error.message; status.classList.add('warning'); return; }
+  if (!state.model) {
+    status.textContent='The structure is not available yet. Wait for it to load and try again.';
+    status.classList.add('warning');
+    return;
+  }
+  const missing=positions.filter(p=>!state.available.has(p));
+  const hidden=positions.filter(p=>state.available.has(p) && !isSelected(p));
+  const visible=positions.filter(p=>state.available.has(p) && isSelected(p));
+  if (visible.length) {
+    const sel={chain:STRUCTURES[state.key].chain,resi:visible.map(structurePos)};
+    if (visible.length===1) sel.expand=12;
+    state.viewer.zoomTo(sel,700);
+    state.viewer.render();
+  }
+  const notes=[];
+  if (missing.length) notes.push(`Not in this structure: ${formatPositions(missing)}.`);
+  if (hidden.length) notes.push(`Hidden by region selection: ${formatPositions(hidden)}.`);
+  status.textContent=(visible.length ? `Zoomed to ${visible.length} requested residue${visible.length===1?'':'s'}.` : 'No requested residues are visible; the camera was not moved.') + (notes.length ? ` ${notes.join(' ')}` : '');
+  status.classList.toggle('warning',notes.length>0);
+}
 function updateSelection() {
-  drawSelection(); redraw(); showRangeStatus(); if (state.position) showDetails();
+  clearZoomStatus(); drawSelection(); redraw(); showRangeStatus(); if (state.position) showDetails();
 }
 function applyRange(start, end) {
   if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1 || end > 1863 || start > end) {
@@ -211,6 +262,7 @@ async function sha256(text) {
 }
 async function loadStructure(key) {
   const ticket=++state.loadId, s=STRUCTURES[key];state.key=key;state.model=null;state.available.clear();
+  clearZoomStatus();
   $('viewer-status').textContent='Loading and verifying structure…';$('range-status').textContent='Checking coverage for selected structure…';$('range-status').classList.remove('warning');$('view-title').textContent=s.title.toUpperCase();$('structure-info').innerHTML=s.info;
   $('partners').disabled=!s.partner; $('mode').querySelector('option[value="confidence"]').textContent=key==='af'?'Model confidence':'Structure / partners';
   clearOverlapMarkers();state.viewer.removeAllModels();state.viewer.render();updateFilterSummary();if(state.position)showDetails();
@@ -236,6 +288,8 @@ async function init() {
     $('structure').addEventListener('change',e=>loadStructure(e.target.value));
     $('mode').addEventListener('change',redraw);document.querySelectorAll('input[name=classification]').forEach(input=>input.addEventListener('change',()=>{state.selectedCategories=new Set([...document.querySelectorAll('input[name=classification]:checked')].map(box=>box.value));redraw();if(state.position)showDetails();}));$('partners').addEventListener('change',()=>{redraw();showRangeStatus();});
     $('search-form').addEventListener('submit',e=>{e.preventDefault();selectPosition(Number($('position').value));});
+    $('zoom-form').addEventListener('submit',e=>{e.preventDefault();zoomToPositions($('zoom-residues').value);});
+    $('zoom-residues').addEventListener('input',clearZoomStatus);
     $('reset').addEventListener('click',focusRange);
     $('range-form').addEventListener('submit',e=>{e.preventDefault();applyRange(Number($('range-start').value), Number($('range-end').value));});
     document.querySelectorAll('[data-zoom]').forEach(button=>button.addEventListener('click',()=>selectPosition(Number(button.dataset.zoom))));

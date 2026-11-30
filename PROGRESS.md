@@ -1,6 +1,6 @@
 # Project progress
 
-Last updated: 2026-11-26. This is a shared summary of verified work, not an automatic record of everything each person has done. Check linked Jira issues, branches and pull requests for current status. Add a short dated entry after substantive work and link to evidence; do not attribute or mark work complete without confirmation.
+Last updated: 2026-11-27. This is a shared summary of verified work, not an automatic record of everything each person has done. Check linked Jira issues, branches and pull requests for current status. Add a short dated entry after substantive work and link to evidence; do not attribute or mark work complete without confirmation.
 
 ## Current status
 
@@ -11,6 +11,12 @@ Last updated: 2026-11-26. This is a shared summary of verified work, not an auto
 - **Baselines, classifier and final predictions:** no implementation or results are included in this initial copy; confirm team status before making claims about work elsewhere.
 
 ## Recent work
+
+### 2026-11-27 — Zoom to chosen residues
+
+- **Work:** Added a viewer control to zoom to single human BRCA1 positions, ranges or combinations while preserving visibility selections and reporting unavailable or hidden residues.
+- **Evidence:** [viewer documentation](viewer/README.md), [zoom tests](tests/test_residue_zoom.js), and [viewer code](viewer/app.js).
+- **Next / blockers:** Review the change locally; the feature branch has not been proposed for merging.
 
 ### 2026-11-26 — Viewer deployment preparation
 
