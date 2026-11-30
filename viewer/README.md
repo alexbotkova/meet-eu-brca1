@@ -14,7 +14,7 @@ Open <http://127.0.0.1:8000/>. The browser needs WebGL and internet access: it l
 
 ## GitHub Pages
 
-The [deployment workflow](../.github/workflows/deploy-viewer.yml) checks pull requests targeting `main` and publishes the `viewer/` directory after validation on `main`. Set the repository's **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Once the workflow has been merged and successfully deployed, the expected public address is <https://alexbotkova.github.io/meet-eu-brca1/>. The page and its published files are publicly accessible; it still needs WebGL and access to the external services described above. A workflow can also be started manually from `main` in the Actions tab.
+The [deployment workflow](../.github/workflows/deploy-viewer.yml) checks pull requests targeting `main` and publishes the `viewer/` directory after validation on `main`. Set the repository's **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The public site is <https://alexbotkova.github.io/meet-eu-brca1/>. The page and its published files are publicly accessible; it still needs WebGL and access to the external services described above. The workflow can also be started manually from a selected branch in the Actions tab: this publishes that branch to the same public URL and replaces the current live version. Run it from `main` to restore the `main` version.
 
 ## Interactions
 

@@ -1,6 +1,6 @@
 # Project progress
 
-Last updated: 2026-11-27. This is a shared summary of verified work, not an automatic record of everything each person has done. Check linked Jira issues, branches and pull requests for current status. Add a short dated entry after substantive work and link to evidence; do not attribute or mark work complete without confirmation.
+Last updated: 2026-11-30. This is a shared summary of verified work, not an automatic record of everything each person has done. Check linked Jira issues, branches and pull requests for current status. Add a short dated entry after substantive work and link to evidence; do not attribute or mark work complete without confirmation.
 
 ## Current status
 
@@ -11,6 +11,11 @@ Last updated: 2026-11-27. This is a shared summary of verified work, not an auto
 - **Baselines, classifier and final predictions:** no implementation or results are included in this initial copy; confirm team status before making claims about work elsewhere.
 
 ## Recent work
+
+### 2026-11-30 — Manual viewer deployment
+
+- **Work:** Updated the [Pages workflow](.github/workflows/deploy-viewer.yml) to allow a manual run from a selected branch after validation. Such a run replaces the live Pages site; running it from `main` restores the main-branch version.
+- **Next / blockers:** Verify the manual deployment of [PR #4](https://github.com/alexbotkova/meet-eu-brca1/pull/4) and review the viewer before merging.
 
 ### 2026-11-27 — Zoom to chosen residues
 
