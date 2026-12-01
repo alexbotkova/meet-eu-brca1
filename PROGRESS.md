@@ -1,6 +1,6 @@
 # Project progress
 
-Last updated: 2026-11-30. This is a shared summary of verified work, not an automatic record of everything each person has done. Check linked Jira issues, branches and pull requests for current status. Add a short dated entry after substantive work and link to evidence; do not attribute or mark work complete without confirmation.
+Last updated: 2026-12-01. This is a shared summary of verified work, not an automatic record of everything each person has done. Check linked Jira issues, branches and pull requests for current status. Add a short dated entry after substantive work and link to evidence; do not attribute or mark work complete without confirmation.
 
 ## Current status
 
@@ -11,6 +11,12 @@ Last updated: 2026-11-30. This is a shared summary of verified work, not an auto
 - **Baselines, classifier and final predictions:** no implementation or results are included in this initial copy; confirm team status before making claims about work elsewhere.
 
 ## Recent work
+
+### 2026-12-01 — Guide-aligned viewer regions
+
+- **Work:** Matched the viewer's named region selections to the course guide's approximate ranges, retaining candidate helices as an additional model-based selection.
+- **Evidence:** [viewer documentation](viewer/README.md), [region tests](tests/test_viewer_regions.js), and [course guide](Docs/brca1_variant_project_plan.pdf), section 6.
+- **Next / blockers:** Review and merge the viewer change; experimental structures cover only parts of the selected ranges.
 
 ### 2026-11-30 — Manual viewer deployment
 

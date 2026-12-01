@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.5.5/3Dmol-min.js"></script>
   <!-- Update the version when app.js changes so an old script is not reused. -->
-  <script defer src="app.js?v=20261127-residue-zoom"></script>
+  <script defer src="app.js?v=20261201-guide-regions"></script>
 </head>
 <body>
 <header class="topbar">
@@ -28,12 +28,12 @@
           <div class="seq-title"><strong>Protein regions</strong><span>Human BRCA1 · 1–1863</span></div>
           <div class="sequence-track" id="sequence-track" aria-hidden="true" title="Drag to add a custom residue range"><div id="sequence-selection"></div></div>
           <div class="axis"><span>1</span><span>500</span><span>1000</span><span>1500</span><span>1863</span></div>
-          <div class="control-group" role="group" aria-label="Zoom to region"><strong>Zoom to</strong><button type="button" data-zoom="44">RING</button><button type="button" data-zoom="1407">Coiled-coil</button><button type="button" data-zoom="1750">BRCT</button></div>
+          <div class="control-group" role="group" aria-label="Zoom to region"><strong>Zoom to</strong><button type="button" data-zoom="44">RING domain</button><button type="button" data-zoom="1407">Coiled-coil</button><button type="button" data-zoom="1750">Tandem BRCT repeats</button></div>
           <form id="zoom-form" class="zoom-form"><label for="zoom-residues">Zoom to residues</label><input id="zoom-residues" type="text" placeholder="e.g. 61, 1650-1700, 1750" aria-describedby="zoom-help zoom-status" required><button type="submit">Zoom</button></form>
           <div id="zoom-help" class="track-note">Human BRCA1 positions: separate residues and ranges with commas. Zoom does not change visible regions.</div>
           <p id="zoom-status" role="status" class="zoom-status"></p>
-          <div class="control-group" role="group" aria-label="Show regions"><strong>Show regions</strong><button type="button" data-region="ring" aria-pressed="false">RING + flanks</button><button type="button" data-region="coil" aria-pressed="false">Coiled-coil</button><button type="button" data-region="brct" aria-pressed="false">BRCT</button><button type="button" data-region="helices" aria-pressed="false">Predicted helices</button><button type="button" data-region="other" aria-pressed="false">Remaining regions</button><button type="button" id="show-all">Show full protein</button></div>
-          <div class="track-note">Choose any combination of regions. The two predicted helices are low-confidence AlphaFold segments; “Remaining regions” includes largely disordered stretches, but is not a disorder annotation.</div>
+          <div class="control-group" role="group" aria-label="Show regions"><strong>Show regions</strong><button type="button" data-region="ring" aria-pressed="false">RING domain (1–110)</button><button type="button" data-region="middle" aria-pressed="false">Disordered middle (110–1640)</button><button type="button" data-region="coil" aria-pressed="false">Coiled-coil (1390–1420)</button><button type="button" data-region="brct" aria-pressed="false">Tandem BRCT repeats (1640–1863)</button><button type="button" data-region="helices" aria-pressed="false">Predicted helices</button><button type="button" id="show-all">Show full protein</button></div>
+          <div class="track-note">Guide boundaries are approximate and overlap; the middle includes the coiled-coil. The predicted helices are additional low-confidence AlphaFold segments. These selections are not residue-by-residue disorder annotations.</div>
           <form id="range-form" class="range-form"><label for="range-start">Add custom range</label><input id="range-start" type="number" min="1" max="1863" step="1" value="1" required><label for="range-end">to</label><input id="range-end" type="number" min="1" max="1863" step="1" value="1863" required><button type="submit">Apply range</button><button type="button" id="remove-custom" hidden>Remove custom range</button></form>
           <div class="track-note">Drag on the track or enter positions to add or replace a custom range.</div>
           <p id="range-status" role="status" class="range-status"></p>
