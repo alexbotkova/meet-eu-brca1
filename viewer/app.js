@@ -8,6 +8,8 @@ const STRUCTURES = {
 };
 const PALETTE = {pathogenic:'#c84746',benign:'#2e6fb5',uncertain:'#c88d25',conflicting:'#895caf',other:'#787d85'};
 const LABELS = {pathogenic:'Pathogenic / likely pathogenic',benign:'Benign / likely benign',uncertain:'Uncertain significance',conflicting:'Conflicting classifications',other:'Other / unclassified'};
+const SPLIT_COLORS = {train:'#0072b2',validation:'#d18100',test:'#a4458a'};
+const SPLIT_LABELS = {train:'Train',validation:'Validation',test:'Test'};
 const $ = id => document.getElementById(id);
 const REGIONS = {
   ring: [[1,109]], coil: [[1391,1424]], brct: [[1646,1859]],
@@ -16,7 +18,7 @@ const REGIONS = {
   // Remaining sequence outside the domain presets and the two candidate helices.
   other: [[110,371],[391,848],[864,1390],[1425,1645],[1860,1863]]
 };
-const state = {data:null, byPos:new Map(), viewer:null, model:null, key:'af', position:null, loadId:0, available:new Set(), selectedRegions:new Set(), customRange:null, selectedCategories:new Set(['pathogenic','benign']), markerShapes:[]};
+const state = {data:null, split:null, byPos:new Map(), viewer:null, model:null, key:'af', position:null, loadId:0, available:new Set(), selectedRegions:new Set(), customRange:null, selectedCategories:new Set(['pathogenic','benign']), markerShapes:[]};
 function category(value) {
   let text = value.toLowerCase();
   if (text.includes('conflicting')) return 'conflicting';
@@ -90,11 +92,12 @@ function residueColor(atom) {
   const p = humanPos(atom);
   if (!p) return '#b0b8c0';
   if ($('mode').value === 'variants') return positionColor(p);
+  if ($('mode').value === 'split') return SPLIT_COLORS[state.split.positions[p]] || '#d0d4d8';
   return state.key === 'af' ? confidenceColor(p) : '#667788';
 }
 function legend() {
   const mode = $('mode').value;
-  let entries = mode === 'confidence' && state.key === 'af' ? [['#345eac','Very high ≥90'],['#71c7cf','Confident 70–90'],['#ebc95c','Low 50–70'],['#e79958','Very low <50']] : mode === 'confidence' ? [['#667788','Experimental BRCA1'],['#b0b8c0','Binding partner']] : Object.entries(LABELS).filter(([k])=>state.selectedCategories.has(k)).map(([k,v])=>[PALETTE[k],v]).concat([['#d0d4d8','No match / overlap']]);
+  let entries = mode === 'split' ? Object.entries(SPLIT_LABELS).map(([k,v])=>[SPLIT_COLORS[k],v]).concat([['#d0d4d8','No labelled reference assignment']]) : mode === 'confidence' && state.key === 'af' ? [['#345eac','Very high ≥90'],['#71c7cf','Confident 70–90'],['#ebc95c','Low 50–70'],['#e79958','Very low <50']] : mode === 'confidence' ? [['#667788','Experimental BRCA1'],['#b0b8c0','Binding partner']] : Object.entries(LABELS).filter(([k])=>state.selectedCategories.has(k)).map(([k,v])=>[PALETTE[k],v]).concat([['#d0d4d8','No match / overlap']]);
   $('legend').innerHTML = entries.map(([color,name])=>`<span><i style="background:${color}"></i>${name}</span>`).join('') + (mode==='variants' ? '<span>Multiple colored dots = multiple selected classifications at one position</span>' : '');
 }
 function selectedRanges() {
@@ -225,6 +228,12 @@ function redraw() {
   state.viewer.setClickable({chain:s.chain},false,()=>{});
   if (resi.length) {
     state.viewer.setStyle({chain:s.chain, resi}, {cartoon:{colorfunc:residueColor}});
+    if ($('mode').value==='split') {
+      for (const [set,color] of Object.entries(SPLIT_COLORS)) {
+        const assigned=visible.filter(p=>state.split.positions[p]===set).map(structurePos);
+        if (assigned.length) state.viewer.addStyle({chain:s.chain,resi:assigned,atom:'CA'},{sphere:{radius:0.8,color}});
+      }
+    }
     // A cartoon needs neighbouring residues; show an isolated residue as a sphere.
     if (resi.length === 1) state.viewer.addStyle({chain:s.chain, resi, atom:'CA'}, {sphere:{radius:1.1,colorfunc:residueColor}});
     state.viewer.setClickable({chain:s.chain, resi},true, atom=>{const pos=humanPos(atom);if(pos) selectPosition(pos,false);});
@@ -234,6 +243,13 @@ function redraw() {
   if (state.position && visible.includes(state.position)) state.viewer.addStyle({chain:s.chain,resi:structurePos(state.position),atom:'CA'}, {sphere:{radius:1.1,color:'#f4d168'}});
   state.viewer.render();
   legend();
+  const summary=$('split-summary');
+  summary.hidden=$('mode').value!=='split';
+  if (!summary.hidden) {
+    const counts={train:0,validation:0,test:0};
+    for (const p of visible) if (state.split.positions[p]) counts[state.split.positions[p]]++;
+    summary.textContent=`Proposal pending team approval · labelled reference positions visible: ${counts.train} train, ${counts.validation} validation, ${counts.test} test. Colors do not assign prediction targets. Classification filters do not change this overlay.`;
+  }
   updateFilterSummary();
 }
 function safe(t) { const span=document.createElement('span');span.textContent=t || '';return span.innerHTML; }
@@ -242,8 +258,10 @@ function showDetails() {
   if (!p) return;
   const records = matchingRecords(p), all = state.byPos.get(p) || [], aa=state.data.model.sequence[p-1];
   let note = '';
-  if (!state.available.has(p)) note='<p class="warning">This residue is not represented in the selected structure. Switch to full-length AlphaFold to see it.</p>';
-  else if (!isSelected(p)) note='<p class="warning">This residue is outside the selected display regions. Change the selection to see it in the structure.</p>';
+  const split = state.split && state.split.positions[p];
+  if ($('mode').value==='split') note = `<p class="split-summary">Proposed labelled-reference assignment: <strong>${split ? SPLIT_LABELS[split] : 'none at this position'}</strong>. This does not assign other variants at the residue.</p>`;
+  if (!state.available.has(p)) note+='<p class="warning">This residue is not represented in the selected structure. Switch to full-length AlphaFold to see it.</p>';
+  else if (!isSelected(p)) note+='<p class="warning">This residue is outside the selected display regions. Change the selection to see it in the structure.</p>';
   if (state.key==='mouse' && state.available.has(p)) {
     const diff={1398:'A',1401:'K',1402:'Y',1413:'H',1421:'R',1423:'N'};
     note += `<p class="warning">Mouse homolog: construct residue ${p-1379}${diff[p] ? ` is ${diff[p]}, while human is ${aa}` : ' matches the human reference amino acid'}. Human variant records are shown for comparison, not as a mouse mutation structure.</p>`;
@@ -262,6 +280,7 @@ async function sha256(text) {
 }
 async function loadStructure(key) {
   const ticket=++state.loadId, s=STRUCTURES[key];state.key=key;state.model=null;state.available.clear();
+  if ($('mode').value==='split') $('split-summary').textContent='Checking visible split positions for this structure…';
   clearZoomStatus();
   $('viewer-status').textContent='Loading and verifying structure…';$('range-status').textContent='Checking coverage for selected structure…';$('range-status').classList.remove('warning');$('view-title').textContent=s.title.toUpperCase();$('structure-info').innerHTML=s.info;
   $('partners').disabled=!s.partner; $('mode').querySelector('option[value="confidence"]').textContent=key==='af'?'Model confidence':'Structure / partners';
@@ -275,7 +294,7 @@ async function loadStructure(key) {
     for(const atom of atoms){const p=humanPos(atom);if(p)state.available.add(p);}
     if(state.available.size!==s.last-s.first+1)throw new Error(`Expected ${s.last-s.first+1} mapped residues, found ${state.available.size}. Check chain numbering before use.`);
     redraw();showRangeStatus();focusRange();$('viewer-status').textContent='';if(state.position)showDetails();
-  } catch(e) {if(ticket!==state.loadId)return;state.viewer.removeAllModels();state.model=null;state.available.clear();state.viewer.render();$('viewer-status').textContent=`Unable to display this structure: ${e.message}`;$('range-status').textContent='Structure coverage unavailable.';if(state.position)showDetails();}
+  } catch(e) {if(ticket!==state.loadId)return;state.viewer.removeAllModels();state.model=null;state.available.clear();state.viewer.render();$('viewer-status').textContent=`Unable to display this structure: ${e.message}`;$('range-status').textContent='Structure coverage unavailable.';if($('mode').value==='split')$('split-summary').textContent='Visible split positions unavailable because the structure could not be loaded.';if(state.position)showDetails();}
 }
 async function init() {
   if(!window.$3Dmol){$('viewer-status').textContent='3D viewer library could not load. Check your internet connection and reload.';return;}
@@ -283,10 +302,18 @@ async function init() {
     const response=await fetch('variants.json');if(!response.ok)throw new Error('Prepared variants.json is missing. Follow viewer/README.md.');
     state.data=await response.json();
     for(const row of state.data.variants){if(!state.byPos.has(row.aa_pos))state.byPos.set(row.aa_pos,[]);state.byPos.get(row.aa_pos).push(row);}
+    try {
+      const response=await fetch('split.json?v=8aa654a');if(!response.ok)throw new Error('Split data unavailable');
+      const split=await response.json(), entries=Object.entries(split.positions || {});
+      if (split.status!=='proposal' || split.source_commit!=='8aa654af391948154051040a62cce6255463a356' || entries.length!==497 || entries.some(([p,s])=>!Number.isInteger(Number(p)) || Number(p)<1 || Number(p)>1863 || !Object.hasOwn(SPLIT_COLORS,s))) throw new Error('Invalid split data');
+      state.split=split;
+    } catch(e) {
+      const option=$('mode').querySelector('option[value="split"]'); option.disabled=true; option.textContent='Proposed data split unavailable';
+    }
     state.viewer=$3Dmol.createViewer($('viewer'),{backgroundColor:'#f4f5f6',antialias:true});
     if(!state.viewer)throw new Error('WebGL is unavailable in this browser.');
     $('structure').addEventListener('change',e=>loadStructure(e.target.value));
-    $('mode').addEventListener('change',redraw);document.querySelectorAll('input[name=classification]').forEach(input=>input.addEventListener('change',()=>{state.selectedCategories=new Set([...document.querySelectorAll('input[name=classification]:checked')].map(box=>box.value));redraw();if(state.position)showDetails();}));$('partners').addEventListener('change',()=>{redraw();showRangeStatus();});
+    $('mode').addEventListener('change',()=>{redraw();if(state.position)showDetails();});document.querySelectorAll('input[name=classification]').forEach(input=>input.addEventListener('change',()=>{state.selectedCategories=new Set([...document.querySelectorAll('input[name=classification]:checked')].map(box=>box.value));redraw();if(state.position)showDetails();}));$('partners').addEventListener('change',()=>{redraw();showRangeStatus();});
     $('search-form').addEventListener('submit',e=>{e.preventDefault();selectPosition(Number($('position').value));});
     $('zoom-form').addEventListener('submit',e=>{e.preventDefault();zoomToPositions($('zoom-residues').value);});
     $('zoom-residues').addEventListener('input',clearZoomStatus);

@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.5.5/3Dmol-min.js"></script>
   <!-- Update the version when app.js changes so an old script is not reused. -->
-  <script defer src="app.js?v=20261127-residue-zoom"></script>
+  <script defer src="app.js?v=20261201-split-overlay"></script>
 </head>
 <body>
 <header class="topbar">
@@ -44,10 +44,11 @@
           <div id="viewer-status" role="status">Loading structure…</div>
         </div>
         <div class="viewer-controls">
-          <label for="mode">Color by</label><select id="mode"><option value="confidence">Model confidence</option><option value="variants">ClinVar classifications</option></select>
+          <label for="mode">Color by</label><select id="mode"><option value="confidence">Model confidence</option><option value="variants">ClinVar classifications</option><option value="split">Proposed data split</option></select>
           <button id="reset" type="button">Reset camera</button>
         </div>
         <div class="legend" id="legend" aria-label="Color legend"></div>
+        <p id="split-summary" class="split-summary" role="status" hidden></p>
         <p class="viewer-help">Drag to rotate · Scroll to zoom · Ctrl + drag to move</p>
       </div>
       <aside class="details" aria-label="Residue details">
@@ -69,6 +70,7 @@
     <h2 id="about-heading">Structure and data information</h2>
     <p id="structure-info"></p>
     <p>The viewer maps 6,388 single-substitution records, including all 4,606 prediction targets. The 75 records without a single-substitution mapping remain in the frozen source. Classifications are from that snapshot, not new predictions. A position can have multiple substitutions and classifications. Gray can mean no matching records or a filtered-out position. Colored overlap dots are display markers, not variant structures.</p>
+    <p>The split overlay is a proposal pending team approval, not a pre-registered split. It shows positions of labelled reference variants; it does not assign prediction targets or other records at those positions. Neighbouring positions are not grouped.</p>
     <p>Low-confidence AlphaFold regions and the relative positions of distant regions should be interpreted cautiously. This viewer is for research and is not a clinical interpretation tool.</p>
   </section>
 </main>

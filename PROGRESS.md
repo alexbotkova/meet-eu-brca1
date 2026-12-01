@@ -12,6 +12,12 @@ Last updated: 2026-11-30. This is a shared summary of verified work, not an auto
 
 ## Recent work
 
+### 2026-12-01 — Proposed split overlay in the protein explorer
+
+- **Work:** Added a train / validation / test position overlay for the proposed labelled-reference split, with visible-position counts and residue details. Prediction targets are not assigned by the overlay. The source remains a proposal pending team approval and neighbour/domain decisions.
+- **Evidence:** [viewer instructions and source provenance](viewer/README.md), [pinned split copy](results/split_policy.tsv), [mapping preparation](scripts/prepare_viewer_split.py), [mapping tests](tests/test_viewer_split.py) and [viewer data](viewer/split.json).
+- **Next / blockers:** Review with the team and reconcile with any later split changes before treating it as pre-registered. Reference classifications remain visible in the explorer and must not be used for held-out test tuning.
+
 ### 2026-11-30 — Manual viewer deployment
 
 - **Work:** Updated the [Pages workflow](.github/workflows/deploy-viewer.yml) to allow a manual run from a selected branch after validation. Such a run replaces the live Pages site; running it from `main` restores the main-branch version.
