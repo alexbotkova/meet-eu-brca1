@@ -10,11 +10,10 @@ const PALETTE = {pathogenic:'#c84746',benign:'#2e6fb5',uncertain:'#c88d25',confl
 const LABELS = {pathogenic:'Pathogenic / likely pathogenic',benign:'Benign / likely benign',uncertain:'Uncertain significance',conflicting:'Conflicting classifications',other:'Other / unclassified'};
 const $ = id => document.getElementById(id);
 const REGIONS = {
-  ring: [[1,109]], coil: [[1391,1424]], brct: [[1646,1859]],
+  // Inclusive navigation ranges based on the approximate course-guide boundaries.
+  ring: [[1,110]], middle: [[110,1640]], coil: [[1390,1420]], brct: [[1640,1863]],
   // Candidate helices in the AlphaFold model; these are not experimentally confirmed.
-  helices: [[372,390],[849,863]],
-  // Remaining sequence outside the domain presets and the two candidate helices.
-  other: [[110,371],[391,848],[864,1390],[1425,1645],[1860,1863]]
+  helices: [[372,390],[849,863]]
 };
 const state = {data:null, byPos:new Map(), viewer:null, model:null, key:'af', position:null, loadId:0, available:new Set(), selectedRegions:new Set(), customRange:null, selectedCategories:new Set(['pathogenic','benign']), markerShapes:[]};
 function category(value) {
