@@ -64,6 +64,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 9px 12px 3px; font-size: 11px; color: #46505a; }
 .legend span { white-space: nowrap; }
 .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border: 1px solid #0003; vertical-align: -1px; }
+.split-summary { margin: 3px 12px 6px; color: #46505a; font-size: 12px; line-height: 1.45; }
 .viewer-help { margin: 0; padding: 5px 12px 9px; font-size: 11px; color: var(--muted); }
 .details { min-width: 0; background: #fff; }
 .panel-heading { background: var(--panel); border-bottom: 1px solid var(--border); padding: 9px 12px; }
