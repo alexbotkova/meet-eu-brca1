@@ -1,6 +1,6 @@
 # Project progress
 
-Last updated: 2026-11-30. This is a shared summary of verified work, not an automatic record of everything each person has done. Check linked Jira issues, branches and pull requests for current status. Add a short dated entry after substantive work and link to evidence; do not attribute or mark work complete without confirmation.
+Last updated: 2026-12-01. This is a shared summary of verified work, not an automatic record of everything each person has done. Check linked Jira issues, branches and pull requests for current status. Add a short dated entry after substantive work and link to evidence; do not attribute or mark work complete without confirmation.
 
 ## Current status
 
@@ -11,6 +11,13 @@ Last updated: 2026-11-30. This is a shared summary of verified work, not an auto
 - **Baselines, classifier and final predictions:** no implementation or results are included in this initial copy; confirm team status before making claims about work elsewhere.
 
 ## Recent work
+
+### 2026-11-30 — Data split policy (KAN-5 and KAN-10)
+
+- **Work:** Added a deterministic position-grouped split generator for all 696 reference-labelled variants, targeting train / validation / test proportions of 70/15/15 and balancing region/class counts. Variants at the same amino-acid position stay together; all 4,606 prediction targets remain untouched.
+- **Evidence:** [split generator](scripts/make_split.py), [tests](tests/test_position_split.py), [generated assignments](results/split_policy.tsv) and [summary](results/split_summary.txt). `python3 -m unittest tests/test_position_split.py` — 7 tests passed.
+- **Next / blockers:** The generated split is a proposal, not pre-registered; obtain team approval and resolve neighbour/domain handling before model fitting. Importantly, we need to unify domain specification!
+
 
 ### 2026-11-30 — Manual viewer deployment
 
