@@ -1,0 +1,702 @@
+# Status: proposal pending team approval; not pre-registered.
+# Input: brca1_clinvar_2026-10-05_reference_labels.tsv  SHA-256: e23864f0eacf55651aec3e111cca0413038b2a75d09d257587e56e485615ad5b
+# Protein reference: NP_009225.1; transcript: NM_007294.4. label: 1 = pathogenic side.
+# Grouping: all labelled variants at the same aa_pos stay together; neighbours not grouped.
+# Proportions (variants) train/validation/test = 0.7/0.15/0.15; balanced per region and class; seed=14; see scripts/make_split.py.
+variation_id	aa_ref	aa_pos	aa_alt	label	germline_classification	region	set
+54432	M	1	V	1	Pathogenic/Likely pathogenic	disordered	test
+54745	M	1	T	1	Pathogenic	disordered	test
+54746	M	1	R	1	Pathogenic	disordered	test
+55072	M	1	I	1	Pathogenic	disordered	test
+267523	M	1	I	1	Pathogenic	disordered	test
+431194	M	1	I	1	Pathogenic/Likely pathogenic	disordered	test
+801069	M	1	K	1	Pathogenic	disordered	test
+868680	D	2	N	0	Likely benign	disordered	train
+864988	L	3	F	0	Likely benign	disordered	test
+820717	R	7	L	0	Likely benign	disordered	train
+245973	V	11	G	1	Likely pathogenic	disordered	test
+865020	V	11	I	0	Likely benign	disordered	test
+868716	Q	12	L	0	Likely benign	disordered	train
+869089	N	13	K	0	Likely benign	disordered	train
+869092	V	14	I	0	Likely benign	disordered	train
+868725	N	16	D	0	Likely benign	disordered	train
+37664	M	18	T	1	Pathogenic	disordered	train
+55559	M	18	K	1	Pathogenic/Likely pathogenic	disordered	train
+531241	M	18	R	1	Likely pathogenic	disordered	train
+865041	M	18	L	0	Likely benign	disordered	train
+867727	Q	19	P	1	Likely pathogenic	disordered	train
+868777	I	21	L	0	Likely benign	disordered	train
+55656	L	22	S	1	Pathogenic	disordered	train
+55674	C	24	R	1	Pathogenic/Likely pathogenic	RING	train
+55678	C	24	Y	1	Likely pathogenic	RING	train
+638952	C	24	S	1	Likely pathogenic	RING	train
+649351	C	24	G	1	Pathogenic/Likely pathogenic	RING	train
+652430	C	24	W	1	Pathogenic	RING	train
+868780	C	24	S	1	Likely pathogenic	RING	train
+232955	P	25	L	1	Likely pathogenic	RING	train
+252890	I	26	N	1	Pathogenic	RING	validation
+867748	I	26	M	0	Likely benign	RING	validation
+481469	C	27	F	1	Likely pathogenic	RING	train
+827453	C	27	Y	1	Likely pathogenic	RING	train
+867463	C	27	W	1	Likely pathogenic	RING	train
+867750	C	27	R	1	Likely pathogenic	RING	train
+867751	C	27	G	1	Likely pathogenic	RING	train
+865114	E	33	D	0	Likely benign	RING	test
+868136	E	33	K	0	Likely benign	RING	test
+186913	P	34	L	1	Likely pathogenic	RING	test
+418671	P	34	S	1	Likely pathogenic	RING	test
+867486	P	34	R	1	Likely pathogenic	RING	test
+867804	V	35	A	1	Likely pathogenic	RING	train
+54131	T	37	K	1	Pathogenic	RING	train
+54132	T	37	R	1	Pathogenic/Likely pathogenic	RING	train
+868146	T	37	A	1	Likely pathogenic	RING	train
+37392	C	39	Y	1	Pathogenic/Likely pathogenic	RING	train
+37393	C	39	F	1	Pathogenic/Likely pathogenic	RING	train
+54151	C	39	S	1	Pathogenic/Likely pathogenic	RING	train
+54152	C	39	R	1	Pathogenic	RING	train
+54153	C	39	G	1	Pathogenic/Likely pathogenic	RING	train
+267497	C	39	W	1	Pathogenic	RING	train
+868157	D	40	G	0	Likely benign	RING	train
+54166	H	41	R	1	Pathogenic	RING	train
+230862	H	41	L	1	Likely pathogenic	RING	train
+409353	H	41	N	1	Likely pathogenic	RING	train
+580736	H	41	Y	1	Pathogenic/Likely pathogenic	RING	train
+868161	H	41	D	1	Likely pathogenic	RING	train
+54191	C	44	S	1	Pathogenic	RING	validation
+54192	C	44	R	1	Pathogenic	RING	validation
+54199	C	44	Y	1	Pathogenic	RING	validation
+54200	C	44	F	1	Pathogenic	RING	validation
+647970	C	44	W	1	Likely pathogenic	RING	validation
+868170	C	44	S	1	Pathogenic	RING	validation
+3572265	C	44	S	1	Likely pathogenic	RING	validation
+183950	K	45	Q	0	Benign	RING	train
+54242	C	47	G	1	Likely pathogenic	RING	train
+54246	C	47	Y	1	Pathogenic	RING	train
+54247	C	47	F	1	Pathogenic/Likely pathogenic	RING	train
+267508	C	47	S	1	Pathogenic	RING	train
+651975	C	47	R	1	Pathogenic/Likely pathogenic	RING	train
+867272	M	48	I	0	Likely benign	RING	train
+37421	L	52	F	0	Benign	RING	train
+865225	S	59	A	0	Likely benign	RING	train
+867920	Q	60	H	0	Likely benign	RING	train
+17661	C	61	G	1	Pathogenic	RING	train
+54359	C	61	S	1	Pathogenic	RING	train
+54360	C	61	R	1	Pathogenic/Likely pathogenic	RING	train
+54364	C	61	Y	1	Pathogenic	RING	train
+17660	C	64	G	1	Pathogenic	RING	test
+54394	C	64	R	1	Pathogenic	RING	test
+54400	C	64	Y	1	Pathogenic	RING	test
+224427	C	64	W	1	Pathogenic/Likely pathogenic	RING	test
+462571	C	64	S	1	Pathogenic/Likely pathogenic	RING	test
+867317	C	64	S	1	Likely pathogenic	RING	test
+865249	N	66	S	0	Likely benign	disordered	validation
+54431	D	67	Y	0	Benign	disordered	train
+17693	R	71	G	1	Pathogenic	disordered	train
+54471	R	71	K	1	Pathogenic	disordered	train
+185705	R	71	M	1	Pathogenic/Likely pathogenic	disordered	train
+267512	R	71	T	1	Pathogenic/Likely pathogenic	disordered	train
+867340	R	71	W	1	Likely pathogenic	disordered	train
+867356	E	75	K	0	Likely benign	disordered	train
+865302	T	77	A	0	Likely benign	disordered	train
+441388	I	90	V	0	Likely benign	disordered	train
+821868	Q	94	H	0	Benign/Likely benign	disordered	train
+868346	L	95	I	0	Likely benign	disordered	train
+868350	L	95	P	1	Likely pathogenic	disordered	train
+54704	D	96	N	1	Likely pathogenic	disordered	train
+220258	D	96	G	1	Pathogenic/Likely pathogenic	disordered	train
+868826	D	96	A	1	Likely pathogenic	disordered	train
+868827	D	96	V	1	Pathogenic/Likely pathogenic	disordered	train
+865373	T	97	S	0	Likely benign	disordered	train
+37505	A	102	G	0	Benign	disordered	train
+54780	Y	105	C	0	Benign	disordered	train
+1729180	A	108	S	0	Likely benign	disordered	train
+54971	I	124	V	0	Benign	disordered	train
+55064	N	132	K	0	Benign	disordered	validation
+55067	R	133	C	0	Benign	disordered	validation
+1738154	L	138	R	0	Likely benign	disordered	train
+41823	P	142	H	0	Benign	disordered	train
+37580	E	143	K	0	Benign	disordered	train
+220023	L	147	F	0	Likely benign	disordered	train
+55247	Q	155	E	0	Benign	disordered	train
+4856490	Q	169	H	0	Likely benign	disordered	train
+55393	R	170	W	0	Benign	disordered	train
+431182	I	171	V	0	Likely benign	disordered	train
+37661	Y	179	C	0	Benign	disordered	validation
+1687140	Y	179	F	0	Likely benign	disordered	validation
+55635	S	186	Y	0	Benign	disordered	train
+37684	V	191	I	0	Benign	disordered	train
+37689	D	214	G	0	Benign	disordered	train
+1684697	L	218	V	0	Benign	disordered	train
+4876134	A	221	T	0	Likely benign	disordered	train
+3778920	S	229	Y	0	Likely benign	disordered	train
+4856581	T	231	K	0	Likely benign	disordered	test
+4856556	N	235	Y	0	Likely benign	disordered	train
+55677	H	239	R	0	Benign	disordered	train
+41835	L	246	V	0	Benign	disordered	train
+232600	N	247	D	0	Likely benign	disordered	train
+55687	T	248	N	0	Likely benign	disordered	train
+55699	G	263	C	0	Likely benign	disordered	test
+55700	G	263	A	0	Likely benign	disordered	test
+55703	S	264	C	0	Likely benign	disordered	train
+4856440	L	269	F	0	Likely benign	disordered	train
+55720	V	271	M	0	Benign	disordered	train
+55725	G	275	S	0	Benign	disordered	validation
+55726	G	275	D	0	Benign	disordered	validation
+37706	T	276	R	0	Benign	disordered	train
+55731	A	280	G	0	Benign	disordered	train
+4856558	S	288	R	0	Likely benign	disordered	train
+55743	M	297	I	0	Benign	disordered	test
+812549	M	297	I	0	Benign	disordered	test
+4856526	V	299	L	0	Benign	disordered	train
+1049569	K	301	Q	0	Likely benign	disordered	test
+4856537	S	308	R	0	Likely benign	disordered	train
+4856536	A	314	T	0	Likely benign	disordered	train
+37709	S	316	G	0	Benign	disordered	validation
+2445397	H	318	L	1	Likely pathogenic	disordered	train
+4625758	H	318	Q	0	Benign/Likely benign	disordered	train
+4856571	S	324	R	0	Likely benign	disordered	train
+4856574	T	327	I	0	Likely benign	disordered	train
+4856548	C	328	S	0	Likely benign	disordered	train
+4856563	D	330	G	0	Likely benign	disordered	train
+184709	T	333	A	0	Benign	disordered	train
+54099	P	334	L	0	Benign	disordered	validation
+96893	P	334	H	0	Likely benign	disordered	validation
+4856540	T	336	I	0	Likely benign	disordered	test
+2683811	N	343	C	0	Likely benign	disordered	train
+4856525	D	345	E	0	Likely benign	disordered	train
+37389	P	346	S	0	Benign	disordered	train
+54112	K	355	R	0	Likely benign	disordered	train
+41803	Q	356	R	0	Benign	disordered	train
+1784220	L	358	P	0	Likely benign	disordered	train
+4215103	E	362	D	0	Likely benign	disordered	train
+3481900	N	363	S	0	Likely benign	disordered	train
+2691999	T	367	S	0	Likely benign	disordered	test
+4856543	E	368	D	0	Likely benign	disordered	train
+37390	D	369	N	0	Benign	disordered	train
+4856568	P	371	S	0	Likely benign	disordered	train
+4856562	W	372	C	0	Likely benign	disordered	train
+54139	N	376	S	0	Likely benign	disordered	train
+54142	S	377	N	0	Likely benign	disordered	train
+54143	I	379	M	0	Benign/Likely benign	disordered	train
+4856531	Q	380	K	0	Likely benign	disordered	train
+231852	S	387	T	0	Benign	disordered	train
+3338486	D	390	G	0	Likely benign	disordered	train
+4856549	E	391	Q	0	Likely benign	disordered	train
+4856523	L	393	S	0	Likely benign	disordered	train
+54163	S	403	F	0	Likely benign	disordered	train
+41804	D	411	E	0	Benign	disordered	test
+479198	L	413	V	0	Likely benign	disordered	train
+1050740	D	414	Y	0	Likely benign	disordered	train
+54179	E	421	K	0	Likely benign	disordered	train
+4856579	S	423	C	0	Likely benign	disordered	train
+4056259	I	429	V	0	Likely benign	disordered	train
+3903873	A	439	V	0	Likely benign	disordered	train
+2683812	D	458	E	0	Likely benign	disordered	train
+54228	F	461	L	0	Benign	disordered	train
+54239	Y	465	D	0	Likely benign	disordered	test
+54248	N	473	S	0	Benign	disordered	test
+54249	N	473	I	0	Benign	disordered	test
+805950	L	474	S	0	Likely benign	disordered	train
+54251	H	476	R	0	Benign/Likely benign	disordered	train
+4856552	I	482	T	0	Likely benign	disordered	train
+54258	F	486	L	0	Benign	disordered	validation
+54259	F	486	L	0	Benign/Likely benign	disordered	validation
+54260	F	486	L	0	Likely benign	disordered	validation
+1773294	P	490	S	0	Likely benign	disordered	test
+660456	I	492	V	0	Benign/Likely benign	disordered	train
+37416	R	496	C	0	Benign	disordered	test
+41805	R	496	H	0	Benign	disordered	test
+4856588	R	496	P	0	Likely benign	disordered	test
+4856586	T	499	K	0	Likely benign	disordered	train
+4856566	K	503	N	0	Likely benign	disordered	train
+54278	R	504	H	0	Benign	disordered	validation
+37420	L	512	F	0	Benign	disordered	train
+4856572	F	517	L	0	Likely benign	disordered	train
+431216	A	521	P	0	Likely benign	disordered	train
+54293	D	522	N	0	Likely benign	disordered	train
+4684220	P	529	A	0	Likely benign	disordered	train
+4856528	N	537	K	0	Likely benign	disordered	train
+4856576	Q	538	R	0	Likely benign	disordered	test
+54310	T	539	M	0	Benign	disordered	train
+1209888	I	548	S	0	Likely benign	disordered	train
+37423	N	550	H	0	Benign	disordered	train
+54319	G	552	V	0	Likely benign	disordered	train
+156488	K	556	Q	0	Likely benign	disordered	train
+4856541	Q	563	H	0	Likely benign	disordered	train
+4856570	E	565	D	0	Likely benign	disordered	test
+54329	P	568	L	0	Benign	disordered	train
+41806	E	597	K	0	Benign	disordered	train
+54354	I	600	M	0	Likely benign	disordered	train
+3256351	H	601	Q	0	Likely benign	disordered	validation
+54367	R	612	G	0	Benign	disordered	train
+1049469	T	617	N	0	Likely benign	disordered	train
+54371	A	622	V	0	Benign	disordered	train
+54386	P	633	T	0	Likely benign	disordered	train
+54392	P	634	R	0	Likely benign	disordered	train
+54401	D	642	H	0	Benign	disordered	train
+54402	S	643	G	0	Benign	disordered	train
+54403	C	644	W	0	Likely benign	disordered	train
+54415	K	654	E	0	Likely benign	disordered	train
+54418	Y	655	D	0	Likely benign	disordered	train
+1168433	M	658	I	0	Benign	disordered	validation
+37441	L	668	F	0	Benign	disordered	train
+41808	D	693	N	0	Benign	disordered	test
+125534	D	693	Y	0	Benign	disordered	test
+3904754	S	694	R	0	Likely benign	disordered	train
+54456	D	695	Y	0	Benign	disordered	train
+37452	K	719	E	0	Benign	disordered	train
+37454	N	723	D	0	Benign	disordered	train
+54486	P	727	L	0	Benign	disordered	validation
+4856589	K	734	N	0	Likely benign	disordered	validation
+37455	E	736	A	0	Benign/Likely benign	disordered	test
+481433	E	736	G	0	Likely benign	disordered	test
+187051	A	744	T	0	Likely benign	disordered	train
+2683814	D	746	V	0	Likely benign	disordered	train
+125550	D	749	H	0	Likely benign	disordered	train
+3825318	M	751	V	0	Likely benign	disordered	train
+54522	R	762	S	0	Benign	disordered	test
+41809	V	772	A	0	Benign	disordered	validation
+54541	I	783	V	0	Benign/Likely benign	disordered	train
+37464	S	784	L	0	Benign	disordered	train
+4856569	T	790	I	0	Likely benign	disordered	train
+4856583	K	795	N	0	Likely benign	disordered	train
+4856538	E	797	D	0	Likely benign	disordered	train
+599042	P	798	A	0	Likely benign	disordered	train
+54561	Q	804	H	0	Benign	disordered	validation
+3481827	Q	804	L	0	Likely benign	disordered	validation
+54562	C	805	R	0	Likely benign	disordered	train
+54567	N	810	Y	0	Benign	disordered	train
+41810	K	820	E	0	Benign	disordered	train
+4856561	R	823	G	0	Likely benign	disordered	train
+54576	D	825	V	0	Likely benign	disordered	train
+37473	T	826	K	0	Benign	disordered	train
+4935321	F	829	L	0	Likely benign	disordered	train
+4842659	P	832	L	0	Likely benign	disordered	train
+4828051	G	834	R	0	Likely benign	disordered	train
+2445306	H	839	Y	0	Benign	disordered	train
+17681	R	841	W	0	Benign	disordered	test
+54591	R	841	Q	0	Benign/Likely benign	disordered	test
+91592	E	842	G	0	Benign	disordered	train
+4856577	S	850	G	0	Likely benign	disordered	train
+54604	Y	856	H	0	Benign	disordered	validation
+4856527	Q	858	E	0	Likely benign	disordered	train
+37476	K	862	E	0	Benign	disordered	train
+41811	R	866	C	0	Benign	disordered	test
+54613	R	866	H	0	Benign	disordered	test
+4856551	R	866	L	0	Likely benign	disordered	test
+41812	P	871	L	0	Benign	disordered	test
+3729359	P	871	L	0	Likely benign	disordered	test
+4625766	E	880	K	0	Likely benign	disordered	validation
+4856575	E	880	D	0	Likely benign	disordered	validation
+4856533	E	881	Q	0	Benign	disordered	test
+4856559	C	882	S	0	Likely benign	disordered	train
+4856449	S	886	P	0	Likely benign	disordered	train
+37479	G	890	V	0	Benign	disordered	train
+54638	L	892	S	0	Likely benign	disordered	validation
+4856501	P	897	A	0	Likely benign	disordered	train
+1794958	F	901	L	0	Likely benign	disordered	train
+4758075	N	909	D	0	Likely benign	disordered	validation
+37487	K	912	R	0	Likely benign	disordered	train
+91598	N	916	Y	0	Likely benign	disordered	train
+4856565	P	919	T	0	Likely benign	disordered	validation
+37488	V	920	I	0	Benign	disordered	validation
+37489	I	925	L	0	Benign	disordered	train
+233288	G	933	A	0	Benign	disordered	train
+2445711	S	945	T	0	Likely benign	disordered	train
+3992573	F	952	L	0	Likely benign	disordered	train
+1796968	L	954	Q	0	Likely benign	disordered	train
+54708	G	960	D	0	Likely benign	disordered	test
+54709	E	962	K	0	Benign	disordered	train
+54711	T	967	S	0	Likely benign	disordered	train
+1797469	P	968	A	0	Likely benign	disordered	train
+54714	H	971	N	0	Likely benign	disordered	validation
+628452	H	971	R	0	Benign	disordered	validation
+54727	R	979	C	0	Likely benign	disordered	train
+2683815	P	981	A	0	Likely benign	disordered	train
+3730837	L	983	V	0	Likely benign	disordered	train
+4856560	K	987	M	0	Likely benign	disordered	train
+4856547	N	997	K	0	Likely benign	disordered	train
+4856546	E	1000	D	0	Likely benign	disordered	train
+4856529	E	1005	K	0	Likely benign	disordered	train
+4856587	S	1007	P	0	Likely benign	disordered	train
+41814	M	1008	I	0	Benign	disordered	test
+54755	M	1008	V	0	Benign	disordered	test
+433703	E	1013	K	0	Likely benign	disordered	validation
+1709805	P	1020	S	0	Likely benign	disordered	train
+4856550	T	1022	R	0	Likely benign	disordered	train
+54765	S	1024	R	0	Likely benign	disordered	train
+37506	R	1028	C	0	Benign	disordered	test
+37507	R	1028	H	0	Benign	disordered	test
+3600337	K	1037	I	0	Likely benign	disordered	train
+41815	E	1038	G	0	Benign	disordered	train
+4856535	A	1039	G	0	Likely benign	disordered	train
+17670	S	1040	N	0	Benign	disordered	train
+3226132	N	1043	S	0	Likely benign	disordered	train
+37510	I	1044	V	0	Benign	disordered	test
+54775	V	1047	A	0	Likely benign	disordered	train
+54777	G	1048	V	0	Benign	disordered	train
+4856585	I	1058	T	0	Likely benign	disordered	train
+4856428	S	1064	N	0	Likely benign	disordered	train
+4856534	I	1068	F	0	Likely benign	disordered	train
+54803	R	1076	S	0	Likely benign	disordered	train
+4856524	P	1078	L	0	Likely benign	disordered	train
+4856522	L	1098	V	0	Likely benign	disordered	train
+41816	P	1099	L	0	Benign	disordered	test
+54830	S	1101	N	0	Benign	disordered	train
+4856545	P	1106	T	0	Likely benign	disordered	train
+37522	K	1109	N	0	Benign	disordered	validation
+2585842	Y	1113	H	0	Likely benign	disordered	train
+3765081	F	1124	L	0	Likely benign	disordered	train
+433706	S	1125	Y	0	Likely benign	disordered	test
+54873	S	1139	I	0	Benign	disordered	validation
+41817	S	1140	G	0	Benign	disordered	train
+54884	Q	1144	H	0	Likely benign	disordered	train
+54887	P	1150	S	0	Benign	disordered	train
+4856555	D	1152	Y	0	Likely benign	disordered	train
+54891	D	1155	H	0	Benign	disordered	train
+1174984	D	1156	A	0	Likely benign	disordered	train
+3226138	D	1162	N	0	Likely benign	disordered	train
+4856557	S	1174	Y	0	Likely benign	disordered	train
+54908	V	1176	D	0	Likely benign	disordered	train
+54911	V	1181	I	0	Benign	disordered	validation
+54912	V	1181	A	0	Likely benign	disordered	validation
+41818	K	1183	R	0	Benign	disordered	train
+1732593	G	1184	R	0	Likely benign	disordered	train
+1050301	R	1188	M	0	Likely benign	disordered	test
+4856590	H	1197	Y	0	Likely benign	disordered	train
+54930	Q	1200	H	0	Benign/Likely benign	disordered	test
+54931	Q	1200	H	0	Benign	disordered	test
+54932	G	1201	S	0	Benign/Likely benign	disordered	validation
+1733143	Y	1202	H	0	Likely benign	disordered	train
+54935	R	1203	Q	0	Benign	disordered	train
+54937	G	1205	R	0	Likely benign	disordered	train
+54948	E	1214	K	0	Benign	disordered	train
+54955	S	1218	C	0	Likely benign	disordered	train
+37537	E	1219	D	0	Benign	disordered	test
+2035518	E	1219	D	0	Benign	disordered	test
+4856564	E	1222	A	0	Likely benign	disordered	train
+462619	L	1223	F	0	Likely benign	disordered	train
+54964	K	1233	R	0	Likely benign	disordered	validation
+54970	N	1236	K	0	Benign	disordered	train
+37543	P	1238	L	0	Benign	disordered	train
+54980	S	1241	C	0	Likely benign	disordered	train
+54982	T	1242	A	0	Benign	disordered	train
+1708959	R	1243	T	0	Likely benign	disordered	train
+4856573	H	1244	Q	0	Likely benign	disordered	train
+4856510	T	1246	S	0	Likely benign	disordered	train
+54985	V	1247	I	0	Benign	disordered	test
+4856591	T	1249	I	0	Likely benign	disordered	train
+54987	E	1250	K	0	Benign	disordered	train
+54990	S	1253	Y	0	Likely benign	disordered	train
+4856554	T	1256	K	0	Likely benign	disordered	train
+41819	L	1261	F	0	Likely benign	disordered	test
+4856584	K	1264	T	0	Likely benign	disordered	train
+55009	S	1266	T	0	Benign	disordered	validation
+91615	S	1266	R	0	Likely benign	disordered	validation
+4856553	C	1270	W	0	Likely benign	disordered	train
+96917	Q	1273	R	0	Likely benign	disordered	train
+37549	I	1275	V	0	Benign	disordered	train
+506525	L	1276	V	0	Likely benign	disordered	validation
+3992578	L	1276	S	0	Likely benign	disordered	validation
+55019	A	1277	P	0	Likely benign	disordered	train
+55028	H	1283	R	0	Likely benign	disordered	train
+55029	H	1284	R	0	Likely benign	disordered	train
+4856578	T	1289	K	0	Likely benign	disordered	train
+4856470	F	1296	L	0	Likely benign	disordered	train
+1285144	L	1306	F	0	Likely benign	disordered	train
+479229	T	1312	S	0	Likely benign	disordered	train
+4856429	I	1318	M	0	Likely benign	disordered	train
+125659	S	1320	P	0	Benign	disordered	train
+4856530	S	1330	N	0	Likely benign	disordered	train
+824466	G	1332	E	0	Likely benign	disordered	train
+55075	D	1337	E	0	Likely benign	disordered	train
+37561	E	1346	K	0	Benign/Likely benign	disordered	train
+41821	R	1347	G	0	Benign	disordered	train
+55085	T	1349	M	0	Benign	disordered	train
+4856520	L	1351	S	0	Likely benign	disordered	test
+55099	M	1361	L	0	Benign	disordered	validation
+812551	M	1361	L	0	Benign	disordered	validation
+4856544	A	1369	V	0	Likely benign	disordered	train
+4856582	E	1373	D	0	Likely benign	disordered	train
+55111	V	1378	I	0	Benign	disordered	train
+224433	S	1387	P	0	Likely benign	disordered	test
+4856580	D	1390	Y	0	Likely benign	coiled_coil	test
+232793	Q	1395	H	1	Likely pathogenic	coiled_coil	train
+55140	H	1402	Y	0	Benign	coiled_coil	train
+37575	I	1405	V	0	Likely benign	coiled_coil	train
+694279	Q	1408	H	1	Likely pathogenic	coiled_coil	train
+55147	M	1411	T	1	Likely pathogenic	coiled_coil	test
+55154	E	1419	Q	0	Benign	coiled_coil	validation
+55163	I	1432	L	0	Likely benign	disordered	train
+2687847	D	1441	N	1	Likely pathogenic	disordered	train
+17676	R	1443	G	0	Benign	disordered	train
+1325657	P	1445	A	0	Likely benign	disordered	train
+55193	N	1468	H	0	Benign	disordered	train
+4856539	A	1481	G	0	Likely benign	disordered	train
+1275856	S	1486	N	0	Likely benign	disordered	train
+37597	R	1495	K	1	Pathogenic	disordered	train
+37598	R	1495	M	1	Pathogenic	disordered	train
+245697	R	1495	T	1	Pathogenic	disordered	train
+41825	R	1507	T	0	Benign	disordered	train
+41826	S	1512	I	0	Benign	disordered	train
+91632	G	1515	E	0	Likely benign	disordered	test
+3481776	G	1515	R	0	Likely benign	disordered	test
+4539184	N	1519	S	0	Likely benign	disordered	train
+55235	V	1534	M	0	Benign	disordered	train
+3992563	G	1543	E	0	Likely benign	disordered	train
+55245	D	1546	N	0	Benign	disordered	validation
+55246	D	1546	Y	0	Benign	disordered	validation
+37604	E	1559	K	1	Pathogenic	disordered	train
+37605	E	1559	Q	1	Pathogenic/Likely pathogenic	disordered	train
+55259	T	1561	I	0	Benign/Likely benign	disordered	test
+55262	L	1564	P	0	Benign	disordered	train
+55272	S	1577	P	0	Benign/Likely benign	disordered	test
+55279	A	1584	S	0	Likely benign	disordered	train
+55284	R	1589	H	0	Benign/Likely benign	disordered	train
+55286	I	1593	L	0	Likely benign	disordered	validation
+4935311	I	1593	M	0	Likely benign	disordered	validation
+3481797	V	1602	L	0	Likely benign	disordered	train
+3825325	L	1605	F	0	Likely benign	disordered	validation
+37612	K	1606	E	0	Benign	disordered	validation
+4856532	K	1606	N	0	Likely benign	disordered	validation
+4539182	A	1611	T	0	Likely benign	disordered	train
+37613	S	1613	C	0	Benign/Likely benign	disordered	validation
+41827	S	1613	G	0	Benign	disordered	validation
+55301	P	1614	S	0	Benign	disordered	train
+37614	A	1623	G	1	Pathogenic/Likely pathogenic	disordered	train
+41828	M	1628	T	0	Benign	disordered	train
+868376	S	1631	R	0	Likely benign	disordered	test
+868836	S	1631	I	0	Likely benign	disordered	test
+865661	S	1633	G	0	Likely benign	disordered	train
+868387	R	1634	S	0	Benign	disordered	validation
+865673	K	1636	N	0	Likely benign	disordered	train
+55314	P	1637	L	0	Benign	disordered	train
+868843	E	1638	V	0	Benign	disordered	train
+865414	L	1639	F	0	Likely benign	disordered	validation
+481432	T	1640	A	0	Likely benign	disordered	train
+55316	A	1641	T	0	Likely benign	disordered	validation
+868409	A	1641	S	0	Likely benign	disordered	validation
+868853	S	1642	L	0	Likely benign	BRCT1	train
+865426	T	1643	S	0	Likely benign	BRCT1	train
+825302	E	1644	Q	0	Likely benign	BRCT1	train
+868859	V	1646	I	0	Likely benign	BRCT1	test
+868861	V	1646	F	0	Likely benign	BRCT1	test
+868862	V	1646	D	0	Likely benign	BRCT1	test
+865439	N	1647	D	0	Benign	BRCT1	validation
+865710	N	1647	K	0	Benign	BRCT1	validation
+868433	K	1648	T	0	Likely benign	BRCT1	train
+868434	K	1648	R	0	Likely benign	BRCT1	train
+37615	M	1652	T	0	Benign	BRCT1	train
+41830	M	1652	I	0	Benign	BRCT1	train
+868875	V	1653	E	1	Likely pathogenic	BRCT1	train
+868876	V	1653	A	0	Likely benign	BRCT1	train
+865466	V	1654	A	0	Likely benign	BRCT1	train
+55333	S	1655	F	1	Pathogenic/Likely pathogenic	BRCT1	train
+373826	S	1655	P	1	Likely pathogenic	BRCT1	train
+55339	F	1662	S	0	Benign	BRCT1	train
+868096	M	1663	R	1	Likely pathogenic	BRCT1	train
+37621	L	1664	P	0	Benign	BRCT1	train
+825350	V	1665	G	0	Likely benign	BRCT1	train
+865512	Y	1666	N	0	Likely benign	BRCT1	train
+868102	K	1667	T	0	Likely benign	BRCT1	train
+868515	F	1668	V	0	Likely benign	BRCT1	train
+865536	H	1673	D	0	Likely benign	BRCT1	test
+865537	H	1673	Y	0	Likely benign	BRCT1	test
+867544	I	1674	V	0	Likely benign	BRCT1	train
+240811	T	1675	I	0	Benign	BRCT1	train
+868942	T	1677	N	0	Likely benign	BRCT1	train
+868943	T	1677	S	0	Likely benign	BRCT1	train
+868956	T	1681	A	0	Likely benign	BRCT1	test
+55361	E	1682	K	0	Benign	BRCT1	train
+55362	E	1682	V	1	Likely pathogenic	BRCT1	train
+485376	T	1684	A	0	Likely benign	BRCT1	train
+55364	T	1685	A	1	Pathogenic	BRCT1	train
+55365	T	1685	I	1	Pathogenic	BRCT1	train
+55366	H	1686	Q	1	Pathogenic/Likely pathogenic	BRCT1	train
+183179	H	1686	R	1	Pathogenic/Likely pathogenic	BRCT1	train
+531444	H	1686	Y	1	Likely pathogenic	BRCT1	train
+867583	H	1686	D	1	Likely pathogenic	BRCT1	train
+433721	V	1687	G	1	Likely pathogenic	BRCT1	validation
+868573	V	1687	I	0	Likely benign	BRCT1	validation
+868577	V	1687	A	0	Likely benign	BRCT1	validation
+868976	V	1688	F	1	Likely pathogenic	BRCT1	train
+37625	M	1689	R	1	Pathogenic/Likely pathogenic	BRCT1	train
+864899	M	1689	K	1	Likely pathogenic	BRCT1	train
+37627	T	1691	K	1	Pathogenic/Likely pathogenic	BRCT1	train
+37628	T	1691	I	1	Pathogenic/Likely pathogenic	BRCT1	train
+55373	T	1691	R	1	Likely pathogenic	BRCT1	train
+37632	D	1692	N	1	Pathogenic	BRCT1	test
+37633	D	1692	H	1	Pathogenic	BRCT1	test
+55376	D	1692	Y	1	Pathogenic	BRCT1	test
+55383	D	1692	V	1	Likely pathogenic	BRCT1	test
+869009	F	1695	V	1	Pathogenic	BRCT1	train
+37635	C	1697	Y	1	Likely pathogenic	BRCT1	train
+55392	C	1697	R	1	Pathogenic	BRCT1	train
+867631	C	1697	F	1	Likely pathogenic	BRCT1	train
+37636	R	1699	Q	1	Pathogenic	BRCT1	train
+55396	R	1699	W	1	Pathogenic	BRCT1	train
+55398	R	1699	L	1	Likely pathogenic	BRCT1	train
+55399	T	1700	A	1	Likely pathogenic	BRCT1	validation
+867649	K	1702	Q	1	Likely pathogenic	BRCT1	train
+868654	K	1702	N	1	Likely pathogenic	BRCT1	train
+232915	Y	1703	C	1	Likely pathogenic	BRCT1	train
+252884	Y	1703	D	1	Likely pathogenic	BRCT1	train
+37637	L	1705	P	1	Pathogenic/Likely pathogenic	BRCT1	test
+37638	G	1706	E	1	Pathogenic	BRCT1	validation
+55406	G	1706	A	0	Benign	BRCT1	validation
+267219	G	1706	R	1	Pathogenic/Likely pathogenic	BRCT1	validation
+267221	G	1706	R	1	Pathogenic/Likely pathogenic	BRCT1	validation
+868673	G	1706	V	1	Likely pathogenic	BRCT1	validation
+55407	A	1708	E	1	Pathogenic	BRCT1	train
+864993	K	1711	E	1	Likely pathogenic	BRCT1	train
+864997	K	1711	N	0	Likely benign	BRCT1	train
+867686	W	1712	G	1	Likely pathogenic	BRCT1	train
+55412	V	1713	A	1	Likely pathogenic	BRCT1	validation
+868700	V	1713	L	1	Likely pathogenic	BRCT1	validation
+868702	V	1713	G	1	Pathogenic	BRCT1	validation
+1745580	V	1713	G	1	Pathogenic	BRCT1	validation
+55413	V	1714	G	1	Pathogenic/Likely pathogenic	BRCT1	train
+631061	V	1714	F	1	Likely pathogenic	BRCT1	train
+55414	S	1715	R	1	Pathogenic	BRCT1	test
+55415	S	1715	C	1	Likely pathogenic	BRCT1	test
+55416	S	1715	N	1	Pathogenic	BRCT1	test
+55417	S	1715	R	1	Likely pathogenic	BRCT1	test
+55418	S	1715	R	1	Pathogenic/Likely pathogenic	BRCT1	test
+55435	W	1718	C	1	Pathogenic/Likely pathogenic	BRCT1	train
+627968	W	1718	G	1	Likely pathogenic	BRCT1	train
+865068	W	1718	C	1	Pathogenic	BRCT1	train
+482950	V	1719	G	1	Likely pathogenic	BRCT1	train
+55438	T	1720	A	0	Benign	BRCT1	validation
+868763	Q	1721	H	0	Likely benign	BRCT1	train
+125791	S	1722	P	1	Likely pathogenic	BRCT1	train
+531248	I	1723	T	0	Likely benign	BRCT1	train
+867457	N	1730	K	0	Likely benign	BRCT1	train
+867501	H	1732	D	0	Likely benign	BRCT1	train
+55453	D	1733	G	0	Benign	BRCT1	train
+55454	F	1734	S	1	Pathogenic	BRCT1	train
+225711	F	1734	L	1	Likely pathogenic	BRCT1	train
+232047	F	1734	I	1	Likely pathogenic	BRCT1	train
+37648	V	1736	A	1	Pathogenic	BRCT1	train
+55456	V	1736	G	1	Pathogenic/Likely pathogenic	BRCT1	train
+867843	V	1736	F	1	Likely pathogenic	BRCT1	train
+868184	R	1737	G	0	Likely benign	disordered	train
+55461	G	1738	R	1	Pathogenic	disordered	validation
+55462	G	1738	E	1	Pathogenic/Likely pathogenic	disordered	validation
+845528	G	1738	V	1	Pathogenic	disordered	validation
+865165	G	1738	R	1	Pathogenic	disordered	validation
+55464	D	1739	Y	1	Pathogenic/Likely pathogenic	disordered	validation
+55465	D	1739	G	1	Pathogenic/Likely pathogenic	disordered	validation
+55466	D	1739	V	1	Pathogenic/Likely pathogenic	disordered	validation
+55467	D	1739	E	1	Likely pathogenic	disordered	validation
+479223	D	1739	N	0	Likely benign	disordered	validation
+481487	D	1739	H	1	Likely pathogenic	disordered	validation
+867253	G	1743	E	1	Likely pathogenic	disordered	train
+531399	H	1746	D	1	Likely pathogenic	disordered	train
+37650	G	1748	C	1	Likely pathogenic	disordered	train
+55476	G	1748	D	1	Pathogenic/Likely pathogenic	disordered	train
+240819	G	1748	R	1	Likely pathogenic	disordered	train
+55479	P	1749	R	1	Pathogenic	disordered	train
+232831	P	1749	T	0	Likely benign	disordered	train
+55481	R	1751	Q	0	Benign	disordered	train
+55482	R	1751	P	1	Likely pathogenic	disordered	train
+55483	A	1752	P	1	Pathogenic/Likely pathogenic	disordered	train
+868230	A	1752	E	1	Pathogenic	disordered	train
+55488	R	1753	T	1	Likely pathogenic	disordered	train
+409370	R	1753	S	1	Likely pathogenic	disordered	train
+801086	R	1753	G	1	Likely pathogenic	disordered	train
+865210	R	1753	I	1	Likely pathogenic	disordered	train
+865211	R	1753	S	1	Pathogenic	disordered	train
+441431	D	1757	Y	0	Likely benign	BRCT2	validation
+867299	D	1757	E	0	Likely benign	BRCT2	validation
+55505	F	1761	S	1	Pathogenic	BRCT2	train
+440481	F	1761	C	1	Likely pathogenic	BRCT2	train
+55510	L	1764	P	1	Pathogenic	BRCT2	train
+37656	I	1766	S	1	Pathogenic	BRCT2	train
+267594	I	1766	N	1	Pathogenic/Likely pathogenic	BRCT2	train
+867965	I	1766	T	1	Likely pathogenic	BRCT2	train
+417832	G	1770	V	1	Pathogenic	BRCT2	train
+17694	M	1775	R	1	Pathogenic	BRCT2	train
+17695	M	1775	K	1	Pathogenic	BRCT2	train
+868306	M	1775	V	1	Likely pathogenic	BRCT2	train
+55530	D	1778	N	1	Pathogenic	BRCT2	train
+55532	D	1778	Y	1	Likely pathogenic	BRCT2	train
+865637	Q	1779	H	0	Likely benign	BRCT2	validation
+55541	L	1780	P	1	Pathogenic/Likely pathogenic	BRCT2	validation
+96949	L	1780	R	1	Likely pathogenic	BRCT2	validation
+462670	L	1780	Q	1	Likely pathogenic	BRCT2	validation
+865370	M	1783	L	0	Benign	BRCT2	validation
+868026	V	1784	E	1	Likely pathogenic	BRCT2	train
+91649	L	1786	P	1	Pathogenic	BRCT2	train
+662455	C	1787	Y	1	Likely pathogenic	BRCT2	train
+37660	G	1788	V	1	Pathogenic	BRCT2	train
+55550	G	1788	C	1	Likely pathogenic	BRCT2	train
+531438	G	1788	A	1	Likely pathogenic	BRCT2	train
+868033	G	1788	S	1	Likely pathogenic	BRCT2	train
+55552	A	1789	T	1	Likely pathogenic	BRCT2	train
+865385	A	1789	V	1	Likely pathogenic	BRCT2	train
+868380	A	1789	D	1	Likely pathogenic	BRCT2	train
+865399	K	1793	N	0	Likely benign	BRCT2	train
+868042	L	1795	R	0	Likely benign	BRCT2	train
+865692	F	1798	I	0	Likely benign	BRCT2	test
+868419	L	1800	I	0	Likely benign	BRCT2	train
+37668	G	1803	A	1	Pathogenic/Likely pathogenic	BRCT2	train
+55568	V	1804	D	0	Benign	BRCT2	train
+142988	H	1805	Y	0	Likely benign	BRCT2	train
+55573	V	1809	F	1	Likely pathogenic	BRCT2	train
+825725	V	1809	D	1	Likely pathogenic	BRCT2	train
+867387	V	1810	L	0	Likely benign	BRCT2	train
+55578	Q	1811	R	1	Pathogenic/Likely pathogenic	BRCT2	train
+868483	Q	1811	P	1	Likely pathogenic	BRCT2	train
+37670	P	1812	A	1	Pathogenic/Likely pathogenic	BRCT2	train
+867392	D	1813	E	0	Likely benign	BRCT2	train
+865516	A	1814	T	0	Likely benign	BRCT2	validation
+825739	T	1816	R	0	Likely benign	BRCT2	train
+868902	T	1816	A	0	Likely benign	BRCT2	train
+37672	D	1818	G	1	Pathogenic/Likely pathogenic	BRCT2	train
+865532	D	1818	N	0	Likely benign	BRCT2	train
+55585	N	1819	S	0	Benign/Likely benign	BRCT2	train
+55588	A	1823	T	1	Pathogenic/Likely pathogenic	BRCT2	train
+868921	A	1823	P	1	Likely pathogenic	BRCT2	train
+868922	A	1823	S	1	Pathogenic	BRCT2	train
+867577	I	1824	N	0	Likely benign	BRCT2	train
+868567	G	1825	R	0	Likely benign	BRCT2	train
+864919	Q	1826	H	0	Benign	BRCT2	test
+868968	Q	1826	E	0	Likely benign	BRCT2	test
+864921	M	1827	L	0	Benign	BRCT2	train
+864931	A	1830	S	1	Likely pathogenic	BRCT2	test
+867595	P	1831	S	0	Likely benign	BRCT2	test
+867597	P	1831	L	0	Likely benign	BRCT2	test
+55598	V	1833	M	1	Pathogenic/Likely pathogenic	BRCT2	train
+2135737	V	1833	G	1	Likely pathogenic	BRCT2	train
+37679	W	1837	R	1	Pathogenic	BRCT2	validation
+37680	W	1837	C	1	Pathogenic/Likely pathogenic	BRCT2	validation
+55607	W	1837	G	1	Pathogenic	BRCT2	validation
+421244	W	1837	C	1	Pathogenic/Likely pathogenic	BRCT2	validation
+853483	W	1837	R	1	Pathogenic/Likely pathogenic	BRCT2	validation
+1065962	W	1837	S	1	Likely pathogenic	BRCT2	validation
+55611	V	1838	E	1	Pathogenic	BRCT2	train
+254643	V	1838	G	1	Likely pathogenic	BRCT2	train
+91656	L	1839	S	1	Pathogenic	BRCT2	train
+37681	S	1841	R	1	Likely pathogenic	BRCT2	test
+55613	S	1841	N	1	Likely pathogenic	BRCT2	test
+869004	S	1841	I	1	Likely pathogenic	BRCT2	test
+869006	S	1841	R	1	Pathogenic	BRCT2	test
+869008	V	1842	L	0	Likely benign	BRCT2	train
+55614	A	1843	P	1	Likely pathogenic	BRCT2	train
+182082	A	1843	E	1	Likely pathogenic	BRCT2	train
+55615	L	1844	R	0	Benign	BRCT2	train
+864986	Q	1846	R	0	Likely benign	BRCT2	train
+867634	Q	1846	H	0	Likely benign	BRCT2	train
+867639	C	1847	S	0	Likely benign	BRCT2	train
+869023	Q	1848	R	0	Likely benign	BRCT2	train
+869028	E	1849	K	0	Likely benign	BRCT2	train
+55627	Y	1853	C	1	Pathogenic/Likely pathogenic	BRCT2	test
+433738	Y	1853	N	1	Likely pathogenic	BRCT2	test
+865014	Y	1853	H	1	Likely pathogenic	BRCT2	test
+865016	Y	1853	S	1	Likely pathogenic	BRCT2	test
+55631	L	1854	P	1	Likely pathogenic	BRCT2	train
+55632	P	1856	S	0	Likely benign	disordered	train
+183951	I	1858	L	0	Benign	disordered	train
+55634	P	1859	R	0	Benign	disordered	test
+41833	H	1860	P	0	Benign	disordered	train
+55637	H	1862	L	0	Benign/Likely benign	disordered	train
