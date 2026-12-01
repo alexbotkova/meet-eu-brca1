@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Position-grouped train / validation / test split of the labelled BRCA1 variants (KAN-5).
+"""Position-grouped train / development split of the labelled BRCA1 variants (KAN-5).
 
 Input : Data/brca1_clinvar_2026-10-05_reference_labels.tsv  (frozen, never modified)
-Output: results/split_policy.tsv   one row per labelled variant with its assigned set
-        results/split_summary.txt  counts per set, region and class, plus the checks
+Output: Data/split_data/dev_split_policy.tsv   one row per labelled variant with its assigned set
+        Data/split_data/dev_split_summary.txt  counts per set, region and class, plus the checks
 
 The 4,606 prediction targets are NOT split and NOT touched by this script.
 
 Rules (proposal, pending team approval)
   * Grouping: all labelled variants at the same amino-acid position go to the same set.
     Neighbouring positions are NOT grouped (decision for KAN-10: not handled).
-  * Proportions: train / validation / test = 0.70 / 0.15 / 0.15, measured in variants.
-  * Balance: every (region, class) cell, e.g. "RING pathogenic" or "disordered benign", should
+  * Proportions: train / development = 0.90 / 0.10, measured in variants.
+  * Balance: every (region, class) cell, e.g. "RING pathogenic" or "other benign", should
     follow the proportions as closely as whole positions allow, so each domain is
     represented in every set.
   * Method: positions are placed largest-first into the set where the total deviation from
@@ -19,7 +19,7 @@ Rules (proposal, pending team approval)
     Fully deterministic for a given seed.
   * Position handling: Every labelled variant must have a usable aa_pos. If a position is missing, non-numeric, or less than 1, split generation fails. Resolve the position mapping before rerunning the split. The frozen reference file currently contains no records with an unusable position.
 
-Run from anywhere:  python3 scripts/make_split.py
+Run from anywhere:  python3 scripts/seperate_dev.py
 Standard library only, like the other scripts and the CI job.
 """
 import argparse
@@ -32,24 +32,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "Data/brca1_clinvar_2026-10-05_reference_labels.tsv"
-SETS = ("train", "validation", "test")
-DEFAULT_PROPS = (0.70, 0.15, 0.15)
+SETS = ("train", "dev")
+DEFAULT_PROPS = (0.90, 0.10)
 DEFAULT_SEED = 14
 
 PATHOGENIC = {"Pathogenic", "Likely pathogenic", "Pathogenic/Likely pathogenic"}
 BENIGN = {"Benign", "Likely benign", "Benign/Likely benign"}
 
-# Approximate UniProt P38398 boundaries, same as Data/README.md. Record the source in PLAN.md.
-REGIONS = [(24, 65, "RING"), (1390, 1420, "coiled_coil"), (1642, 1736, "BRCT1"), (1756, 1855, "BRCT2")]
-REGION_NAMES = [name for _, _, name in REGIONS] + ["disordered"]
-#REGIONS = [(0, 110, "RING"), (1390, 1420, "coiled_coil"), (110, 1640, "disordered"), (1640, 1863, "BRCT")]
-#REGION_NAMES = [name for _, _, name in REGIONS]
+# Approximate UniProt P38398 boundaries.
+REGIONS = [(24, 65, "RING"), 
+           (1390, 1424, "coiled_coil"), 
+           (1642, 1736, "BRCT1"), 
+           (1756, 1855, "BRCT2")]
+REGION_NAMES = [name for _, _, name in REGIONS] + ["other"]
 
 def region_of(pos):
     for lo, hi, name in REGIONS:
         if lo <= pos <= hi:
             return name
-    return "disordered"
+    return "other"
 
 
 def load_labelled(path=SOURCE):
@@ -75,7 +76,7 @@ def load_labelled(path=SOURCE):
 # Assign whole positions to sets, trying to match the target proportions per (region, class).  Deterministic for a given seed.
 def assign(rows, props=DEFAULT_PROPS, seed=DEFAULT_SEED):
     """Return {aa_pos: set_name}. Whole positions are assigned, never single variants."""
-    prop = dict(zip(SETS, props)) #e.g. {"train": 0.7, "validation": 0.15, "test": 0.15}
+    prop = dict(zip(SETS, props)) #e.g. {"train": 0.90, "dev": 0.10}
     labels_by_pos = defaultdict(Counter) #e.g. {30: Counter({1: 2, 0: 1})} for 3 variants at position 30, 2 pathogenic and 1 benign
     regions_by_pos = {} #e.g. {30: "RING"}
     for r in rows:
@@ -150,7 +151,7 @@ def check(rows, assignment):
     if {r["aa_pos"] for r in rows} != set(assignment):
         problems.append("not every position has exactly one assignment")
     if any(s not in SETS for s in assignment.values()):
-        problems.append("an assignment is not train / validation / test")
+        problems.append("an assignment is not train / dev")
     return problems
 
 
@@ -188,8 +189,8 @@ def write_split(rows, assignment, source, out_path, seed, props):
         handle.write(f"# Input: {Path(source).name}  SHA-256: {digest}\n")
         handle.write("# Protein reference: NP_009225.1; transcript: NM_007294.4. label: 1 = pathogenic side.\n")
         handle.write("# Grouping: all labelled variants at the same aa_pos stay together; neighbours not grouped.\n")
-        handle.write(f"# Proportions (variants) train/validation/test = {props[0]}/{props[1]}/{props[2]}; "
-                     f"balanced per region and class; seed={seed}; see scripts/make_split.py.\n")
+        handle.write(f"# Proportions (variants) train/development = {props[0]}/{props[1]}; "
+                     f"balanced per region and class; seed={seed}; see scripts/seperate_dev.py.\n")
         w = csv.DictWriter(handle, fieldnames=cols, delimiter="\t", lineterminator="\n",
                            extrasaction="ignore")
         w.writeheader()
@@ -200,10 +201,10 @@ def write_split(rows, assignment, source, out_path, seed, props):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--input", type=Path, default=SOURCE)
-    ap.add_argument("--out-dir", type=Path, default=ROOT / "results")
+    ap.add_argument("--out-dir", type=Path, default=ROOT / "Data/split_data")
     ap.add_argument("--seed", type=int, default=DEFAULT_SEED)
-    ap.add_argument("--props", type=float, nargs=3, default=DEFAULT_PROPS,
-                    metavar=("TRAIN", "VALIDATION", "TEST"))
+    ap.add_argument("--props", type=float, nargs=2, default=DEFAULT_PROPS,
+                    metavar=("TRAIN", "DEV"))
     a = ap.parse_args(argv)
     if abs(sum(a.props) - 1) > 1e-9:
         sys.exit("--props must sum to 1")
@@ -214,13 +215,13 @@ def main(argv=None):
     if problems:
         sys.exit("SPLIT CHECK FAILED: " + "; ".join(problems))
 
-    write_split(rows, assignment, a.input, a.out_dir / "split_policy.tsv", a.seed, tuple(a.props))
+    write_split(rows, assignment, a.input, a.out_dir / "dev_split_policy.tsv", a.seed, tuple(a.props))
     n_pos = len({r["aa_pos"] for r in rows})
     text = (f"input: {a.input.name} ({len(rows)} variants, {n_pos} positions)\n"
             f"rule: whole positions, balanced per region and class; proportions={tuple(a.props)}; seed={a.seed}\n"
             "checks passed: unique assignment per variant, no position in more than one set\n\n"
             + summarise(rows, assignment) + "\n")
-    (a.out_dir / "split_summary.txt").write_text(text, encoding="utf-8")
+    (a.out_dir / "dev_split_summary.txt").write_text(text, encoding="utf-8")
     print(text)
 
 
