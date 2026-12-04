@@ -19,7 +19,7 @@ Rules (proposal, pending team approval)
     Fully deterministic for a given seed.
   * Position handling: Every labelled variant must have a usable aa_pos. If a position is missing, non-numeric, or less than 1, split generation fails. Resolve the position mapping before rerunning the split. The frozen reference file currently contains no records with an unusable position.
 
-Run from anywhere:  python3 scripts/seperate_dev.py
+Run from anywhere:  python3 scripts/separate_dev.py
 Standard library only, like the other scripts and the CI job.
 """
 import argparse
@@ -69,7 +69,7 @@ def load_labelled(path=SOURCE):
         if pos < 1 or not r["aa_ref"] or not r["aa_alt"]:
             raise ValueError(f"Invalid position or amino acid for {variation_id}")
         out.append({"variation_id": variation_id, "aa_ref": r["aa_ref"], "aa_pos": pos,
-                    "aa_alt": r["aa_alt"], "label": int(cls in PATHOGENIC),  # 1 = pathogenic side
+                    "aa_alt": r["aa_alt"], "pathogenicity_label": int(cls in PATHOGENIC),  # 1 = pathogenic side
                     "germline_classification": cls, "region": region_of(pos)})
     return out
 
@@ -82,7 +82,7 @@ def assign(rows, props=DEFAULT_PROPS, seed=DEFAULT_SEED):
     for r in rows:
         pos = r["aa_pos"]
         regions_by_pos.setdefault(pos, r["region"])
-        labels_by_pos[pos][r["label"]] += 1
+        labels_by_pos[pos][r["pathogenicity_label"]] += 1
     # Creating a "cell" for each (region by position, class) combination, counting how many variants of each class are at that position.  Then we can try to assign positions to sets while keeping the total counts in each cell close to the target proportions.
     cells = {
         pos: Counter({
@@ -160,7 +160,7 @@ def summarise(rows, assignment):
     lines = []
     for s in SETS:
         d = [r for r in rows if assignment[r["aa_pos"]] == s]
-        n_path = sum(r["label"] for r in d)
+        n_path = sum(r["pathogenicity_label"] for r in d)
         lines.append(f"{s:10s} variants={len(d):4d} ({len(d)/len(rows):5.1%})  "
                      f"positions={len({r['aa_pos'] for r in d}):4d}  "
                      f"pathogenic={n_path:3d} ({n_path/max(len(d), 1):5.1%})  "
@@ -171,10 +171,10 @@ def summarise(rows, assignment):
         cells = []
         for s in SETS:
             d = [r for r in rows if r["region"] == region and assignment[r["aa_pos"]] == s]
-            p = sum(r["label"] for r in d)
+            p = sum(r["pathogenicity_label"] for r in d)
             cells.append(f"{p:3d} / {len(d)-p:<3d}")
         d = [r for r in rows if r["region"] == region]
-        p = sum(r["label"] for r in d)
+        p = sum(r["pathogenicity_label"] for r in d)
         cells.append(f"{p:3d} / {len(d)-p:<3d}")
         lines.append(f"{region:12s}" + "".join(f"{c:>14s}" for c in cells))
     return "\n".join(lines)
@@ -183,14 +183,14 @@ def summarise(rows, assignment):
 def write_split(rows, assignment, source, out_path, seed, props):
     out_path.parent.mkdir(parents=True, exist_ok=True)
     digest = hashlib.sha256(Path(source).read_bytes()).hexdigest()
-    cols = ["variation_id", "aa_ref", "aa_pos", "aa_alt", "label", "germline_classification", "region", "set"]
+    cols = ["variation_id", "aa_ref", "aa_pos", "aa_alt", "pathogenicity_label", "germline_classification", "region", "set"]
     with open(out_path, "w", encoding="utf-8", newline="") as handle:
         handle.write("# Status: proposal pending team approval; not pre-registered.\n")
         handle.write(f"# Input: {Path(source).name}  SHA-256: {digest}\n")
         handle.write("# Protein reference: NP_009225.1; transcript: NM_007294.4. label: 1 = pathogenic side.\n")
         handle.write("# Grouping: all labelled variants at the same aa_pos stay together; neighbours not grouped.\n")
         handle.write(f"# Proportions (variants) train/development = {props[0]}/{props[1]}; "
-                     f"balanced per region and class; seed={seed}; see scripts/seperate_dev.py.\n")
+                     f"balanced per region and class; seed={seed}; see scripts/separate_dev.py.\n")
         w = csv.DictWriter(handle, fieldnames=cols, delimiter="\t", lineterminator="\n",
                            extrasaction="ignore")
         w.writeheader()
