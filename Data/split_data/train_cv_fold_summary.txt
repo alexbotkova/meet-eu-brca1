@@ -1,0 +1,17 @@
+622 training records, 469 positions, 6 folds
+fold  records  positions        range  pathogenic
+   1      104         56        2-186    61 (59%)
+   2      103        100      191-668      1 (1%)
+   3      104         98     693-1155      0 (0%)
+   4      104         96    1156-1639    10 (10%)
+   5      101         57    1640-1738    62 (61%)
+   6      106         62    1739-1862    70 (66%)
+
+Records per fold and region:
+fold        BRCT1        BRCT2         RING  coiled_coil        other
+   1            0            0           53            0           51
+   2            0            0            0            0          103
+   3            0            0            0            0          104
+   4            0            0            0            7           97
+   5           93            0            0            0            8
+   6            0           79            0            0           27

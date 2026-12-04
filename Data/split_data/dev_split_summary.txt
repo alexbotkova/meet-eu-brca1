@@ -1,0 +1,14 @@
+input: brca1_clinvar_2026-10-05_reference_labels.tsv (696 variants, 497 positions)
+rule: whole positions, balanced per region and class; proportions=(0.9, 0.1); seed=14
+checks passed: unique assignment per variant, no position in more than one set
+
+train      variants= 622 (89.4%)  positions= 469  pathogenic=204 (32.8%)  benign=418
+dev        variants=  74 (10.6%)  positions=  28  pathogenic= 28 (37.8%)  benign= 46
+
+variants per region and set (pathogenic / benign):
+region               train           dev         total
+RING              45 / 8         8 / 1        53 / 9  
+coiled_coil        3 / 4         0 / 0         3 / 4  
+BRCT1             58 / 35        6 / 4        64 / 39 
+BRCT2             51 / 28        7 / 3        58 / 31 
+other             47 / 343       7 / 38       54 / 381

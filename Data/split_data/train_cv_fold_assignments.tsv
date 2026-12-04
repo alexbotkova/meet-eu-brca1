@@ -1,0 +1,623 @@
+variation_id	aa_ref	aa_pos	aa_alt	pathogenicity_label	germline_classification	region	fold
+868680	D	2	N	0	Likely benign	other	1
+864988	L	3	F	0	Likely benign	other	1
+820717	R	7	L	0	Likely benign	other	1
+245973	V	11	G	1	Likely pathogenic	other	1
+865020	V	11	I	0	Likely benign	other	1
+868716	Q	12	L	0	Likely benign	other	1
+869089	N	13	K	0	Likely benign	other	1
+869092	V	14	I	0	Likely benign	other	1
+868725	N	16	D	0	Likely benign	other	1
+37664	M	18	T	1	Pathogenic	other	1
+55559	M	18	K	1	Pathogenic/Likely pathogenic	other	1
+531241	M	18	R	1	Likely pathogenic	other	1
+865041	M	18	L	0	Likely benign	other	1
+867727	Q	19	P	1	Likely pathogenic	other	1
+868777	I	21	L	0	Likely benign	other	1
+55656	L	22	S	1	Pathogenic	other	1
+55674	C	24	R	1	Pathogenic/Likely pathogenic	RING	1
+55678	C	24	Y	1	Likely pathogenic	RING	1
+638952	C	24	S	1	Likely pathogenic	RING	1
+649351	C	24	G	1	Pathogenic/Likely pathogenic	RING	1
+652430	C	24	W	1	Pathogenic	RING	1
+868780	C	24	S	1	Likely pathogenic	RING	1
+232955	P	25	L	1	Likely pathogenic	RING	1
+481469	C	27	F	1	Likely pathogenic	RING	1
+827453	C	27	Y	1	Likely pathogenic	RING	1
+867463	C	27	W	1	Likely pathogenic	RING	1
+867750	C	27	R	1	Likely pathogenic	RING	1
+867751	C	27	G	1	Likely pathogenic	RING	1
+865114	E	33	D	0	Likely benign	RING	1
+868136	E	33	K	0	Likely benign	RING	1
+186913	P	34	L	1	Likely pathogenic	RING	1
+418671	P	34	S	1	Likely pathogenic	RING	1
+867486	P	34	R	1	Likely pathogenic	RING	1
+867804	V	35	A	1	Likely pathogenic	RING	1
+54131	T	37	K	1	Pathogenic	RING	1
+54132	T	37	R	1	Pathogenic/Likely pathogenic	RING	1
+868146	T	37	A	1	Likely pathogenic	RING	1
+37392	C	39	Y	1	Pathogenic/Likely pathogenic	RING	1
+37393	C	39	F	1	Pathogenic/Likely pathogenic	RING	1
+54151	C	39	S	1	Pathogenic/Likely pathogenic	RING	1
+54152	C	39	R	1	Pathogenic	RING	1
+54153	C	39	G	1	Pathogenic/Likely pathogenic	RING	1
+267497	C	39	W	1	Pathogenic	RING	1
+868157	D	40	G	0	Likely benign	RING	1
+54166	H	41	R	1	Pathogenic	RING	1
+230862	H	41	L	1	Likely pathogenic	RING	1
+409353	H	41	N	1	Likely pathogenic	RING	1
+580736	H	41	Y	1	Pathogenic/Likely pathogenic	RING	1
+868161	H	41	D	1	Likely pathogenic	RING	1
+183950	K	45	Q	0	Benign	RING	1
+54242	C	47	G	1	Likely pathogenic	RING	1
+54246	C	47	Y	1	Pathogenic	RING	1
+54247	C	47	F	1	Pathogenic/Likely pathogenic	RING	1
+267508	C	47	S	1	Pathogenic	RING	1
+651975	C	47	R	1	Pathogenic/Likely pathogenic	RING	1
+867272	M	48	I	0	Likely benign	RING	1
+37421	L	52	F	0	Benign	RING	1
+865225	S	59	A	0	Likely benign	RING	1
+867920	Q	60	H	0	Likely benign	RING	1
+17661	C	61	G	1	Pathogenic	RING	1
+54359	C	61	S	1	Pathogenic	RING	1
+54360	C	61	R	1	Pathogenic/Likely pathogenic	RING	1
+54364	C	61	Y	1	Pathogenic	RING	1
+17660	C	64	G	1	Pathogenic	RING	1
+54394	C	64	R	1	Pathogenic	RING	1
+54400	C	64	Y	1	Pathogenic	RING	1
+224427	C	64	W	1	Pathogenic/Likely pathogenic	RING	1
+462571	C	64	S	1	Pathogenic/Likely pathogenic	RING	1
+867317	C	64	S	1	Likely pathogenic	RING	1
+865249	N	66	S	0	Likely benign	other	1
+54431	D	67	Y	0	Benign	other	1
+17693	R	71	G	1	Pathogenic	other	1
+54471	R	71	K	1	Pathogenic	other	1
+185705	R	71	M	1	Pathogenic/Likely pathogenic	other	1
+267512	R	71	T	1	Pathogenic/Likely pathogenic	other	1
+867340	R	71	W	1	Likely pathogenic	other	1
+867356	E	75	K	0	Likely benign	other	1
+865302	T	77	A	0	Likely benign	other	1
+441388	I	90	V	0	Likely benign	other	1
+821868	Q	94	H	0	Benign/Likely benign	other	1
+868346	L	95	I	0	Likely benign	other	1
+868350	L	95	P	1	Likely pathogenic	other	1
+54704	D	96	N	1	Likely pathogenic	other	1
+220258	D	96	G	1	Pathogenic/Likely pathogenic	other	1
+868826	D	96	A	1	Likely pathogenic	other	1
+868827	D	96	V	1	Pathogenic/Likely pathogenic	other	1
+865373	T	97	S	0	Likely benign	other	1
+37505	A	102	G	0	Benign	other	1
+54780	Y	105	C	0	Benign	other	1
+1729180	A	108	S	0	Likely benign	other	1
+54971	I	124	V	0	Benign	other	1
+55064	N	132	K	0	Benign	other	1
+55067	R	133	C	0	Benign	other	1
+1738154	L	138	R	0	Likely benign	other	1
+41823	P	142	H	0	Benign	other	1
+37580	E	143	K	0	Benign	other	1
+220023	L	147	F	0	Likely benign	other	1
+55247	Q	155	E	0	Benign	other	1
+4856490	Q	169	H	0	Likely benign	other	1
+55393	R	170	W	0	Benign	other	1
+431182	I	171	V	0	Likely benign	other	1
+37661	Y	179	C	0	Benign	other	1
+1687140	Y	179	F	0	Likely benign	other	1
+55635	S	186	Y	0	Benign	other	1
+37684	V	191	I	0	Benign	other	2
+37689	D	214	G	0	Benign	other	2
+1684697	L	218	V	0	Benign	other	2
+4876134	A	221	T	0	Likely benign	other	2
+3778920	S	229	Y	0	Likely benign	other	2
+4856581	T	231	K	0	Likely benign	other	2
+4856556	N	235	Y	0	Likely benign	other	2
+55677	H	239	R	0	Benign	other	2
+41835	L	246	V	0	Benign	other	2
+232600	N	247	D	0	Likely benign	other	2
+55687	T	248	N	0	Likely benign	other	2
+55703	S	264	C	0	Likely benign	other	2
+4856440	L	269	F	0	Likely benign	other	2
+55720	V	271	M	0	Benign	other	2
+55725	G	275	S	0	Benign	other	2
+55726	G	275	D	0	Benign	other	2
+37706	T	276	R	0	Benign	other	2
+55731	A	280	G	0	Benign	other	2
+4856558	S	288	R	0	Likely benign	other	2
+55743	M	297	I	0	Benign	other	2
+812549	M	297	I	0	Benign	other	2
+4856526	V	299	L	0	Benign	other	2
+1049569	K	301	Q	0	Likely benign	other	2
+4856537	S	308	R	0	Likely benign	other	2
+4856536	A	314	T	0	Likely benign	other	2
+37709	S	316	G	0	Benign	other	2
+2445397	H	318	L	1	Likely pathogenic	other	2
+4625758	H	318	Q	0	Benign/Likely benign	other	2
+4856571	S	324	R	0	Likely benign	other	2
+4856574	T	327	I	0	Likely benign	other	2
+4856548	C	328	S	0	Likely benign	other	2
+4856563	D	330	G	0	Likely benign	other	2
+184709	T	333	A	0	Benign	other	2
+4856540	T	336	I	0	Likely benign	other	2
+2683811	N	343	C	0	Likely benign	other	2
+4856525	D	345	E	0	Likely benign	other	2
+37389	P	346	S	0	Benign	other	2
+54112	K	355	R	0	Likely benign	other	2
+41803	Q	356	R	0	Benign	other	2
+1784220	L	358	P	0	Likely benign	other	2
+4215103	E	362	D	0	Likely benign	other	2
+2691999	T	367	S	0	Likely benign	other	2
+4856543	E	368	D	0	Likely benign	other	2
+37390	D	369	N	0	Benign	other	2
+4856568	P	371	S	0	Likely benign	other	2
+4856562	W	372	C	0	Likely benign	other	2
+54139	N	376	S	0	Likely benign	other	2
+54142	S	377	N	0	Likely benign	other	2
+54143	I	379	M	0	Benign/Likely benign	other	2
+4856531	Q	380	K	0	Likely benign	other	2
+231852	S	387	T	0	Benign	other	2
+3338486	D	390	G	0	Likely benign	other	2
+4856549	E	391	Q	0	Likely benign	other	2
+4856523	L	393	S	0	Likely benign	other	2
+54163	S	403	F	0	Likely benign	other	2
+41804	D	411	E	0	Benign	other	2
+479198	L	413	V	0	Likely benign	other	2
+1050740	D	414	Y	0	Likely benign	other	2
+54179	E	421	K	0	Likely benign	other	2
+4856579	S	423	C	0	Likely benign	other	2
+4056259	I	429	V	0	Likely benign	other	2
+3903873	A	439	V	0	Likely benign	other	2
+2683812	D	458	E	0	Likely benign	other	2
+54228	F	461	L	0	Benign	other	2
+54239	Y	465	D	0	Likely benign	other	2
+805950	L	474	S	0	Likely benign	other	2
+54251	H	476	R	0	Benign/Likely benign	other	2
+4856552	I	482	T	0	Likely benign	other	2
+1773294	P	490	S	0	Likely benign	other	2
+660456	I	492	V	0	Benign/Likely benign	other	2
+4856586	T	499	K	0	Likely benign	other	2
+4856566	K	503	N	0	Likely benign	other	2
+54278	R	504	H	0	Benign	other	2
+37420	L	512	F	0	Benign	other	2
+4856572	F	517	L	0	Likely benign	other	2
+431216	A	521	P	0	Likely benign	other	2
+54293	D	522	N	0	Likely benign	other	2
+4684220	P	529	A	0	Likely benign	other	2
+4856528	N	537	K	0	Likely benign	other	2
+4856576	Q	538	R	0	Likely benign	other	2
+54310	T	539	M	0	Benign	other	2
+1209888	I	548	S	0	Likely benign	other	2
+37423	N	550	H	0	Benign	other	2
+54319	G	552	V	0	Likely benign	other	2
+156488	K	556	Q	0	Likely benign	other	2
+4856541	Q	563	H	0	Likely benign	other	2
+4856570	E	565	D	0	Likely benign	other	2
+54329	P	568	L	0	Benign	other	2
+41806	E	597	K	0	Benign	other	2
+54354	I	600	M	0	Likely benign	other	2
+3256351	H	601	Q	0	Likely benign	other	2
+54367	R	612	G	0	Benign	other	2
+1049469	T	617	N	0	Likely benign	other	2
+54371	A	622	V	0	Benign	other	2
+54386	P	633	T	0	Likely benign	other	2
+54392	P	634	R	0	Likely benign	other	2
+54401	D	642	H	0	Benign	other	2
+54402	S	643	G	0	Benign	other	2
+54403	C	644	W	0	Likely benign	other	2
+54415	K	654	E	0	Likely benign	other	2
+54418	Y	655	D	0	Likely benign	other	2
+1168433	M	658	I	0	Benign	other	2
+37441	L	668	F	0	Benign	other	2
+41808	D	693	N	0	Benign	other	3
+125534	D	693	Y	0	Benign	other	3
+3904754	S	694	R	0	Likely benign	other	3
+54456	D	695	Y	0	Benign	other	3
+37452	K	719	E	0	Benign	other	3
+37454	N	723	D	0	Benign	other	3
+54486	P	727	L	0	Benign	other	3
+4856589	K	734	N	0	Likely benign	other	3
+37455	E	736	A	0	Benign/Likely benign	other	3
+481433	E	736	G	0	Likely benign	other	3
+187051	A	744	T	0	Likely benign	other	3
+2683814	D	746	V	0	Likely benign	other	3
+125550	D	749	H	0	Likely benign	other	3
+3825318	M	751	V	0	Likely benign	other	3
+54522	R	762	S	0	Benign	other	3
+41809	V	772	A	0	Benign	other	3
+54541	I	783	V	0	Benign/Likely benign	other	3
+37464	S	784	L	0	Benign	other	3
+4856569	T	790	I	0	Likely benign	other	3
+4856583	K	795	N	0	Likely benign	other	3
+4856538	E	797	D	0	Likely benign	other	3
+599042	P	798	A	0	Likely benign	other	3
+54562	C	805	R	0	Likely benign	other	3
+54567	N	810	Y	0	Benign	other	3
+41810	K	820	E	0	Benign	other	3
+4856561	R	823	G	0	Likely benign	other	3
+54576	D	825	V	0	Likely benign	other	3
+37473	T	826	K	0	Benign	other	3
+4935321	F	829	L	0	Likely benign	other	3
+4842659	P	832	L	0	Likely benign	other	3
+4828051	G	834	R	0	Likely benign	other	3
+2445306	H	839	Y	0	Benign	other	3
+17681	R	841	W	0	Benign	other	3
+54591	R	841	Q	0	Benign/Likely benign	other	3
+91592	E	842	G	0	Benign	other	3
+4856577	S	850	G	0	Likely benign	other	3
+54604	Y	856	H	0	Benign	other	3
+4856527	Q	858	E	0	Likely benign	other	3
+37476	K	862	E	0	Benign	other	3
+41812	P	871	L	0	Benign	other	3
+3729359	P	871	L	0	Likely benign	other	3
+4856533	E	881	Q	0	Benign	other	3
+4856559	C	882	S	0	Likely benign	other	3
+4856449	S	886	P	0	Likely benign	other	3
+37479	G	890	V	0	Benign	other	3
+54638	L	892	S	0	Likely benign	other	3
+4856501	P	897	A	0	Likely benign	other	3
+1794958	F	901	L	0	Likely benign	other	3
+4758075	N	909	D	0	Likely benign	other	3
+37487	K	912	R	0	Likely benign	other	3
+91598	N	916	Y	0	Likely benign	other	3
+4856565	P	919	T	0	Likely benign	other	3
+37488	V	920	I	0	Benign	other	3
+37489	I	925	L	0	Benign	other	3
+233288	G	933	A	0	Benign	other	3
+2445711	S	945	T	0	Likely benign	other	3
+3992573	F	952	L	0	Likely benign	other	3
+1796968	L	954	Q	0	Likely benign	other	3
+54708	G	960	D	0	Likely benign	other	3
+54709	E	962	K	0	Benign	other	3
+54711	T	967	S	0	Likely benign	other	3
+1797469	P	968	A	0	Likely benign	other	3
+54727	R	979	C	0	Likely benign	other	3
+2683815	P	981	A	0	Likely benign	other	3
+3730837	L	983	V	0	Likely benign	other	3
+4856560	K	987	M	0	Likely benign	other	3
+4856547	N	997	K	0	Likely benign	other	3
+4856546	E	1000	D	0	Likely benign	other	3
+4856529	E	1005	K	0	Likely benign	other	3
+4856587	S	1007	P	0	Likely benign	other	3
+41814	M	1008	I	0	Benign	other	3
+54755	M	1008	V	0	Benign	other	3
+433703	E	1013	K	0	Likely benign	other	3
+1709805	P	1020	S	0	Likely benign	other	3
+4856550	T	1022	R	0	Likely benign	other	3
+54765	S	1024	R	0	Likely benign	other	3
+37506	R	1028	C	0	Benign	other	3
+37507	R	1028	H	0	Benign	other	3
+3600337	K	1037	I	0	Likely benign	other	3
+41815	E	1038	G	0	Benign	other	3
+4856535	A	1039	G	0	Likely benign	other	3
+17670	S	1040	N	0	Benign	other	3
+3226132	N	1043	S	0	Likely benign	other	3
+37510	I	1044	V	0	Benign	other	3
+54775	V	1047	A	0	Likely benign	other	3
+54777	G	1048	V	0	Benign	other	3
+4856585	I	1058	T	0	Likely benign	other	3
+4856428	S	1064	N	0	Likely benign	other	3
+4856534	I	1068	F	0	Likely benign	other	3
+54803	R	1076	S	0	Likely benign	other	3
+4856524	P	1078	L	0	Likely benign	other	3
+4856522	L	1098	V	0	Likely benign	other	3
+41816	P	1099	L	0	Benign	other	3
+54830	S	1101	N	0	Benign	other	3
+4856545	P	1106	T	0	Likely benign	other	3
+37522	K	1109	N	0	Benign	other	3
+2585842	Y	1113	H	0	Likely benign	other	3
+3765081	F	1124	L	0	Likely benign	other	3
+433706	S	1125	Y	0	Likely benign	other	3
+54873	S	1139	I	0	Benign	other	3
+41817	S	1140	G	0	Benign	other	3
+54884	Q	1144	H	0	Likely benign	other	3
+54887	P	1150	S	0	Benign	other	3
+54891	D	1155	H	0	Benign	other	3
+1174984	D	1156	A	0	Likely benign	other	4
+3226138	D	1162	N	0	Likely benign	other	4
+4856557	S	1174	Y	0	Likely benign	other	4
+54908	V	1176	D	0	Likely benign	other	4
+41818	K	1183	R	0	Benign	other	4
+1732593	G	1184	R	0	Likely benign	other	4
+1050301	R	1188	M	0	Likely benign	other	4
+4856590	H	1197	Y	0	Likely benign	other	4
+54930	Q	1200	H	0	Benign/Likely benign	other	4
+54931	Q	1200	H	0	Benign	other	4
+54932	G	1201	S	0	Benign/Likely benign	other	4
+1733143	Y	1202	H	0	Likely benign	other	4
+54935	R	1203	Q	0	Benign	other	4
+54937	G	1205	R	0	Likely benign	other	4
+54948	E	1214	K	0	Benign	other	4
+54955	S	1218	C	0	Likely benign	other	4
+4856564	E	1222	A	0	Likely benign	other	4
+462619	L	1223	F	0	Likely benign	other	4
+54964	K	1233	R	0	Likely benign	other	4
+54970	N	1236	K	0	Benign	other	4
+37543	P	1238	L	0	Benign	other	4
+54980	S	1241	C	0	Likely benign	other	4
+54982	T	1242	A	0	Benign	other	4
+1708959	R	1243	T	0	Likely benign	other	4
+4856573	H	1244	Q	0	Likely benign	other	4
+4856510	T	1246	S	0	Likely benign	other	4
+54985	V	1247	I	0	Benign	other	4
+4856591	T	1249	I	0	Likely benign	other	4
+54987	E	1250	K	0	Benign	other	4
+54990	S	1253	Y	0	Likely benign	other	4
+4856554	T	1256	K	0	Likely benign	other	4
+41819	L	1261	F	0	Likely benign	other	4
+4856584	K	1264	T	0	Likely benign	other	4
+96917	Q	1273	R	0	Likely benign	other	4
+37549	I	1275	V	0	Benign	other	4
+506525	L	1276	V	0	Likely benign	other	4
+3992578	L	1276	S	0	Likely benign	other	4
+55019	A	1277	P	0	Likely benign	other	4
+55028	H	1283	R	0	Likely benign	other	4
+55029	H	1284	R	0	Likely benign	other	4
+4856578	T	1289	K	0	Likely benign	other	4
+4856470	F	1296	L	0	Likely benign	other	4
+1285144	L	1306	F	0	Likely benign	other	4
+479229	T	1312	S	0	Likely benign	other	4
+4856429	I	1318	M	0	Likely benign	other	4
+125659	S	1320	P	0	Benign	other	4
+4856530	S	1330	N	0	Likely benign	other	4
+824466	G	1332	E	0	Likely benign	other	4
+55075	D	1337	E	0	Likely benign	other	4
+37561	E	1346	K	0	Benign/Likely benign	other	4
+41821	R	1347	G	0	Benign	other	4
+55085	T	1349	M	0	Benign	other	4
+4856520	L	1351	S	0	Likely benign	other	4
+55099	M	1361	L	0	Benign	other	4
+812551	M	1361	L	0	Benign	other	4
+4856544	A	1369	V	0	Likely benign	other	4
+4856582	E	1373	D	0	Likely benign	other	4
+55111	V	1378	I	0	Benign	other	4
+224433	S	1387	P	0	Likely benign	other	4
+4856580	D	1390	Y	0	Likely benign	coiled_coil	4
+232793	Q	1395	H	1	Likely pathogenic	coiled_coil	4
+55140	H	1402	Y	0	Benign	coiled_coil	4
+37575	I	1405	V	0	Likely benign	coiled_coil	4
+694279	Q	1408	H	1	Likely pathogenic	coiled_coil	4
+55147	M	1411	T	1	Likely pathogenic	coiled_coil	4
+55154	E	1419	Q	0	Benign	coiled_coil	4
+55163	I	1432	L	0	Likely benign	other	4
+2687847	D	1441	N	1	Likely pathogenic	other	4
+17676	R	1443	G	0	Benign	other	4
+1325657	P	1445	A	0	Likely benign	other	4
+55193	N	1468	H	0	Benign	other	4
+4856539	A	1481	G	0	Likely benign	other	4
+1275856	S	1486	N	0	Likely benign	other	4
+37597	R	1495	K	1	Pathogenic	other	4
+37598	R	1495	M	1	Pathogenic	other	4
+245697	R	1495	T	1	Pathogenic	other	4
+41825	R	1507	T	0	Benign	other	4
+41826	S	1512	I	0	Benign	other	4
+4539184	N	1519	S	0	Likely benign	other	4
+55235	V	1534	M	0	Benign	other	4
+3992563	G	1543	E	0	Likely benign	other	4
+55245	D	1546	N	0	Benign	other	4
+55246	D	1546	Y	0	Benign	other	4
+37604	E	1559	K	1	Pathogenic	other	4
+37605	E	1559	Q	1	Pathogenic/Likely pathogenic	other	4
+55259	T	1561	I	0	Benign/Likely benign	other	4
+55262	L	1564	P	0	Benign	other	4
+55272	S	1577	P	0	Benign/Likely benign	other	4
+55279	A	1584	S	0	Likely benign	other	4
+55284	R	1589	H	0	Benign/Likely benign	other	4
+3481797	V	1602	L	0	Likely benign	other	4
+3825325	L	1605	F	0	Likely benign	other	4
+37612	K	1606	E	0	Benign	other	4
+4856532	K	1606	N	0	Likely benign	other	4
+4539182	A	1611	T	0	Likely benign	other	4
+55301	P	1614	S	0	Benign	other	4
+37614	A	1623	G	1	Pathogenic/Likely pathogenic	other	4
+41828	M	1628	T	0	Benign	other	4
+865661	S	1633	G	0	Likely benign	other	4
+868387	R	1634	S	0	Benign	other	4
+865673	K	1636	N	0	Likely benign	other	4
+55314	P	1637	L	0	Benign	other	4
+868843	E	1638	V	0	Benign	other	4
+865414	L	1639	F	0	Likely benign	other	4
+481432	T	1640	A	0	Likely benign	other	5
+55316	A	1641	T	0	Likely benign	other	5
+868409	A	1641	S	0	Likely benign	other	5
+868853	S	1642	L	0	Likely benign	BRCT1	5
+865426	T	1643	S	0	Likely benign	BRCT1	5
+825302	E	1644	Q	0	Likely benign	BRCT1	5
+865439	N	1647	D	0	Benign	BRCT1	5
+865710	N	1647	K	0	Benign	BRCT1	5
+868433	K	1648	T	0	Likely benign	BRCT1	5
+868434	K	1648	R	0	Likely benign	BRCT1	5
+37615	M	1652	T	0	Benign	BRCT1	5
+41830	M	1652	I	0	Benign	BRCT1	5
+865466	V	1654	A	0	Likely benign	BRCT1	5
+55333	S	1655	F	1	Pathogenic/Likely pathogenic	BRCT1	5
+373826	S	1655	P	1	Likely pathogenic	BRCT1	5
+55339	F	1662	S	0	Benign	BRCT1	5
+868096	M	1663	R	1	Likely pathogenic	BRCT1	5
+37621	L	1664	P	0	Benign	BRCT1	5
+825350	V	1665	G	0	Likely benign	BRCT1	5
+865512	Y	1666	N	0	Likely benign	BRCT1	5
+868102	K	1667	T	0	Likely benign	BRCT1	5
+868515	F	1668	V	0	Likely benign	BRCT1	5
+865536	H	1673	D	0	Likely benign	BRCT1	5
+865537	H	1673	Y	0	Likely benign	BRCT1	5
+867544	I	1674	V	0	Likely benign	BRCT1	5
+240811	T	1675	I	0	Benign	BRCT1	5
+868942	T	1677	N	0	Likely benign	BRCT1	5
+868943	T	1677	S	0	Likely benign	BRCT1	5
+868956	T	1681	A	0	Likely benign	BRCT1	5
+55361	E	1682	K	0	Benign	BRCT1	5
+55362	E	1682	V	1	Likely pathogenic	BRCT1	5
+485376	T	1684	A	0	Likely benign	BRCT1	5
+55364	T	1685	A	1	Pathogenic	BRCT1	5
+55365	T	1685	I	1	Pathogenic	BRCT1	5
+55366	H	1686	Q	1	Pathogenic/Likely pathogenic	BRCT1	5
+183179	H	1686	R	1	Pathogenic/Likely pathogenic	BRCT1	5
+531444	H	1686	Y	1	Likely pathogenic	BRCT1	5
+867583	H	1686	D	1	Likely pathogenic	BRCT1	5
+433721	V	1687	G	1	Likely pathogenic	BRCT1	5
+868573	V	1687	I	0	Likely benign	BRCT1	5
+868577	V	1687	A	0	Likely benign	BRCT1	5
+868976	V	1688	F	1	Likely pathogenic	BRCT1	5
+37625	M	1689	R	1	Pathogenic/Likely pathogenic	BRCT1	5
+864899	M	1689	K	1	Likely pathogenic	BRCT1	5
+37627	T	1691	K	1	Pathogenic/Likely pathogenic	BRCT1	5
+37628	T	1691	I	1	Pathogenic/Likely pathogenic	BRCT1	5
+55373	T	1691	R	1	Likely pathogenic	BRCT1	5
+37632	D	1692	N	1	Pathogenic	BRCT1	5
+37633	D	1692	H	1	Pathogenic	BRCT1	5
+55376	D	1692	Y	1	Pathogenic	BRCT1	5
+55383	D	1692	V	1	Likely pathogenic	BRCT1	5
+869009	F	1695	V	1	Pathogenic	BRCT1	5
+37635	C	1697	Y	1	Likely pathogenic	BRCT1	5
+55392	C	1697	R	1	Pathogenic	BRCT1	5
+867631	C	1697	F	1	Likely pathogenic	BRCT1	5
+37636	R	1699	Q	1	Pathogenic	BRCT1	5
+55396	R	1699	W	1	Pathogenic	BRCT1	5
+55398	R	1699	L	1	Likely pathogenic	BRCT1	5
+55399	T	1700	A	1	Likely pathogenic	BRCT1	5
+867649	K	1702	Q	1	Likely pathogenic	BRCT1	5
+868654	K	1702	N	1	Likely pathogenic	BRCT1	5
+232915	Y	1703	C	1	Likely pathogenic	BRCT1	5
+252884	Y	1703	D	1	Likely pathogenic	BRCT1	5
+37637	L	1705	P	1	Pathogenic/Likely pathogenic	BRCT1	5
+37638	G	1706	E	1	Pathogenic	BRCT1	5
+55406	G	1706	A	0	Benign	BRCT1	5
+267219	G	1706	R	1	Pathogenic/Likely pathogenic	BRCT1	5
+267221	G	1706	R	1	Pathogenic/Likely pathogenic	BRCT1	5
+868673	G	1706	V	1	Likely pathogenic	BRCT1	5
+55407	A	1708	E	1	Pathogenic	BRCT1	5
+864993	K	1711	E	1	Likely pathogenic	BRCT1	5
+864997	K	1711	N	0	Likely benign	BRCT1	5
+867686	W	1712	G	1	Likely pathogenic	BRCT1	5
+55412	V	1713	A	1	Likely pathogenic	BRCT1	5
+868700	V	1713	L	1	Likely pathogenic	BRCT1	5
+868702	V	1713	G	1	Pathogenic	BRCT1	5
+1745580	V	1713	G	1	Pathogenic	BRCT1	5
+55413	V	1714	G	1	Pathogenic/Likely pathogenic	BRCT1	5
+631061	V	1714	F	1	Likely pathogenic	BRCT1	5
+55435	W	1718	C	1	Pathogenic/Likely pathogenic	BRCT1	5
+627968	W	1718	G	1	Likely pathogenic	BRCT1	5
+865068	W	1718	C	1	Pathogenic	BRCT1	5
+482950	V	1719	G	1	Likely pathogenic	BRCT1	5
+55438	T	1720	A	0	Benign	BRCT1	5
+868763	Q	1721	H	0	Likely benign	BRCT1	5
+125791	S	1722	P	1	Likely pathogenic	BRCT1	5
+531248	I	1723	T	0	Likely benign	BRCT1	5
+867457	N	1730	K	0	Likely benign	BRCT1	5
+867501	H	1732	D	0	Likely benign	BRCT1	5
+55453	D	1733	G	0	Benign	BRCT1	5
+55454	F	1734	S	1	Pathogenic	BRCT1	5
+225711	F	1734	L	1	Likely pathogenic	BRCT1	5
+232047	F	1734	I	1	Likely pathogenic	BRCT1	5
+37648	V	1736	A	1	Pathogenic	BRCT1	5
+55456	V	1736	G	1	Pathogenic/Likely pathogenic	BRCT1	5
+867843	V	1736	F	1	Likely pathogenic	BRCT1	5
+868184	R	1737	G	0	Likely benign	other	5
+55461	G	1738	R	1	Pathogenic	other	5
+55462	G	1738	E	1	Pathogenic/Likely pathogenic	other	5
+845528	G	1738	V	1	Pathogenic	other	5
+865165	G	1738	R	1	Pathogenic	other	5
+55464	D	1739	Y	1	Pathogenic/Likely pathogenic	other	6
+55465	D	1739	G	1	Pathogenic/Likely pathogenic	other	6
+55466	D	1739	V	1	Pathogenic/Likely pathogenic	other	6
+55467	D	1739	E	1	Likely pathogenic	other	6
+479223	D	1739	N	0	Likely benign	other	6
+481487	D	1739	H	1	Likely pathogenic	other	6
+867253	G	1743	E	1	Likely pathogenic	other	6
+531399	H	1746	D	1	Likely pathogenic	other	6
+37650	G	1748	C	1	Likely pathogenic	other	6
+55476	G	1748	D	1	Pathogenic/Likely pathogenic	other	6
+240819	G	1748	R	1	Likely pathogenic	other	6
+55479	P	1749	R	1	Pathogenic	other	6
+232831	P	1749	T	0	Likely benign	other	6
+55481	R	1751	Q	0	Benign	other	6
+55482	R	1751	P	1	Likely pathogenic	other	6
+55483	A	1752	P	1	Pathogenic/Likely pathogenic	other	6
+868230	A	1752	E	1	Pathogenic	other	6
+55488	R	1753	T	1	Likely pathogenic	other	6
+409370	R	1753	S	1	Likely pathogenic	other	6
+801086	R	1753	G	1	Likely pathogenic	other	6
+865210	R	1753	I	1	Likely pathogenic	other	6
+865211	R	1753	S	1	Pathogenic	other	6
+441431	D	1757	Y	0	Likely benign	BRCT2	6
+867299	D	1757	E	0	Likely benign	BRCT2	6
+55505	F	1761	S	1	Pathogenic	BRCT2	6
+440481	F	1761	C	1	Likely pathogenic	BRCT2	6
+55510	L	1764	P	1	Pathogenic	BRCT2	6
+37656	I	1766	S	1	Pathogenic	BRCT2	6
+267594	I	1766	N	1	Pathogenic/Likely pathogenic	BRCT2	6
+867965	I	1766	T	1	Likely pathogenic	BRCT2	6
+417832	G	1770	V	1	Pathogenic	BRCT2	6
+17694	M	1775	R	1	Pathogenic	BRCT2	6
+17695	M	1775	K	1	Pathogenic	BRCT2	6
+868306	M	1775	V	1	Likely pathogenic	BRCT2	6
+55530	D	1778	N	1	Pathogenic	BRCT2	6
+55532	D	1778	Y	1	Likely pathogenic	BRCT2	6
+865637	Q	1779	H	0	Likely benign	BRCT2	6
+55541	L	1780	P	1	Pathogenic/Likely pathogenic	BRCT2	6
+96949	L	1780	R	1	Likely pathogenic	BRCT2	6
+462670	L	1780	Q	1	Likely pathogenic	BRCT2	6
+865370	M	1783	L	0	Benign	BRCT2	6
+868026	V	1784	E	1	Likely pathogenic	BRCT2	6
+91649	L	1786	P	1	Pathogenic	BRCT2	6
+662455	C	1787	Y	1	Likely pathogenic	BRCT2	6
+37660	G	1788	V	1	Pathogenic	BRCT2	6
+55550	G	1788	C	1	Likely pathogenic	BRCT2	6
+531438	G	1788	A	1	Likely pathogenic	BRCT2	6
+868033	G	1788	S	1	Likely pathogenic	BRCT2	6
+55552	A	1789	T	1	Likely pathogenic	BRCT2	6
+865385	A	1789	V	1	Likely pathogenic	BRCT2	6
+868380	A	1789	D	1	Likely pathogenic	BRCT2	6
+865399	K	1793	N	0	Likely benign	BRCT2	6
+868042	L	1795	R	0	Likely benign	BRCT2	6
+865692	F	1798	I	0	Likely benign	BRCT2	6
+868419	L	1800	I	0	Likely benign	BRCT2	6
+37668	G	1803	A	1	Pathogenic/Likely pathogenic	BRCT2	6
+55568	V	1804	D	0	Benign	BRCT2	6
+142988	H	1805	Y	0	Likely benign	BRCT2	6
+55573	V	1809	F	1	Likely pathogenic	BRCT2	6
+825725	V	1809	D	1	Likely pathogenic	BRCT2	6
+867387	V	1810	L	0	Likely benign	BRCT2	6
+55578	Q	1811	R	1	Pathogenic/Likely pathogenic	BRCT2	6
+868483	Q	1811	P	1	Likely pathogenic	BRCT2	6
+37670	P	1812	A	1	Pathogenic/Likely pathogenic	BRCT2	6
+867392	D	1813	E	0	Likely benign	BRCT2	6
+865516	A	1814	T	0	Likely benign	BRCT2	6
+825739	T	1816	R	0	Likely benign	BRCT2	6
+868902	T	1816	A	0	Likely benign	BRCT2	6
+55585	N	1819	S	0	Benign/Likely benign	BRCT2	6
+55588	A	1823	T	1	Pathogenic/Likely pathogenic	BRCT2	6
+868921	A	1823	P	1	Likely pathogenic	BRCT2	6
+868922	A	1823	S	1	Pathogenic	BRCT2	6
+867577	I	1824	N	0	Likely benign	BRCT2	6
+868567	G	1825	R	0	Likely benign	BRCT2	6
+864921	M	1827	L	0	Benign	BRCT2	6
+864931	A	1830	S	1	Likely pathogenic	BRCT2	6
+867595	P	1831	S	0	Likely benign	BRCT2	6
+867597	P	1831	L	0	Likely benign	BRCT2	6
+55598	V	1833	M	1	Pathogenic/Likely pathogenic	BRCT2	6
+2135737	V	1833	G	1	Likely pathogenic	BRCT2	6
+55611	V	1838	E	1	Pathogenic	BRCT2	6
+254643	V	1838	G	1	Likely pathogenic	BRCT2	6
+91656	L	1839	S	1	Pathogenic	BRCT2	6
+37681	S	1841	R	1	Likely pathogenic	BRCT2	6
+55613	S	1841	N	1	Likely pathogenic	BRCT2	6
+869004	S	1841	I	1	Likely pathogenic	BRCT2	6
+869006	S	1841	R	1	Pathogenic	BRCT2	6
+869008	V	1842	L	0	Likely benign	BRCT2	6
+55614	A	1843	P	1	Likely pathogenic	BRCT2	6
+182082	A	1843	E	1	Likely pathogenic	BRCT2	6
+55615	L	1844	R	0	Benign	BRCT2	6
+864986	Q	1846	R	0	Likely benign	BRCT2	6
+867634	Q	1846	H	0	Likely benign	BRCT2	6
+867639	C	1847	S	0	Likely benign	BRCT2	6
+869023	Q	1848	R	0	Likely benign	BRCT2	6
+869028	E	1849	K	0	Likely benign	BRCT2	6
+55627	Y	1853	C	1	Pathogenic/Likely pathogenic	BRCT2	6
+433738	Y	1853	N	1	Likely pathogenic	BRCT2	6
+865014	Y	1853	H	1	Likely pathogenic	BRCT2	6
+865016	Y	1853	S	1	Likely pathogenic	BRCT2	6
+55631	L	1854	P	1	Likely pathogenic	BRCT2	6
+55632	P	1856	S	0	Likely benign	other	6
+183951	I	1858	L	0	Benign	other	6
+55634	P	1859	R	0	Benign	other	6
+41833	H	1860	P	0	Benign	other	6
+55637	H	1862	L	0	Benign/Likely benign	other	6
