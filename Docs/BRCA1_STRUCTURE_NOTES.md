@@ -25,7 +25,7 @@ AlphaFold provides a **predicted model** of the full 1,863-residue human referen
 
 - **pLDDT** is a per-residue estimate of confidence in the local predicted structure. A low score is a reason for caution, not proof by itself that a residue is disordered or unimportant. A flexible region may adopt structure under particular binding conditions.
 - **PAE** describes predicted uncertainty in the relative positions of pairs of residues. It is relevant when judging the arrangement of distant domains; a confident local fold alone does not establish a reliable whole-protein arrangement. See the [EMBL-EBI guide to model confidence](https://www.ebi.ac.uk/training/online/courses/analysing-evaluating-macromolecular-models/global-quality-assessment/key-global-validation-metrics/metrics-based-on-experimental-data-fit/key-things-alphafold/). The current viewer displays pLDDT, not a PAE plot.
-- The viewer's **Disordered middle** control follows the course guide's approximate 110–1640 range, which includes the coiled-coil. It is **not** a residue-by-residue disorder annotation; its boundaries were not derived from a disorder predictor or an experiment.
+- The viewer's **Disordered region** control uses the course guide's approximate 110–1640 navigation range but excludes the viewer's coiled-coil (1390–1420) and candidate helices (372–390 and 849–863). It is **not** a residue-by-residue disorder annotation; the exclusions reflect viewer presets, not validated disorder boundaries. The course data's coiled-coil range (1391–1424) extends beyond the viewer's 1420 endpoint, leaving 1421–1424 in this selection.
 
 ### Two candidate helices
 

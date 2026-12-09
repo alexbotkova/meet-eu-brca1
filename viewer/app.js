@@ -13,11 +13,11 @@ const SPLIT_LABELS = {train:'Train',validation:'Validation',test:'Test'};
 const $ = id => document.getElementById(id);
 const REGIONS = {
   // Inclusive navigation ranges based on the approximate course-guide boundaries.
-  ring: [[1,110]], middle: [[110,1640]], coil: [[1390,1420]], brct: [[1640,1863]],
+  ring: [[1,110]], middle: [[110,371],[391,848],[864,1389],[1421,1640]], coil: [[1390,1420]], brct: [[1640,1863]],
   // Candidate helices in the AlphaFold model; these are not experimentally confirmed.
   helices: [[372,390],[849,863]]
 };
-const state = {data:null, split:null, byPos:new Map(), viewer:null, model:null, key:'af', position:null, loadId:0, available:new Set(), selectedRegions:new Set(), customRange:null, selectedCategories:new Set(['pathogenic','benign']), markerShapes:[]};
+const state = {data:null, conservation:null, split:null, byPos:new Map(), viewer:null, model:null, key:'af', position:null, loadId:0, available:new Set(), selectedRegions:new Set(), customRange:null, selectedCategories:new Set(['pathogenic','benign']), markerShapes:[], selectedLabel:null, zoomPositions:[], zoomSet:new Set(), zoomHasVisible:false, trackStart:1, trackEnd:1863};
 function category(value) {
   let text = value.toLowerCase();
   if (text.includes('conflicting')) return 'conflicting';
@@ -64,14 +64,14 @@ function clearOverlapMarkers() {
   for (const shape of state.markerShapes) state.viewer.removeShape(shape);
   state.markerShapes=[];
 }
-function addOverlapMarkers(positions) {
+function addOverlapMarkers(positions, allMatches=false) {
   // The dots are display annotations arranged around CA, not mutant coordinates.
   const s=STRUCTURES[state.key];
   const atoms=state.model.selectedAtoms({chain:s.chain,atom:'CA',resi:positions.map(structurePos)});
   const seen=new Set();
   for (const atom of atoms) {
     const p=humanPos(atom), cats=positionCategories(p);
-    if (!p || seen.has(p) || cats.length<2) continue;
+    if (!p || seen.has(p) || !cats.length || (!allMatches && cats.length<2) || dimZoomPosition(p)) continue;
     seen.add(p);
     const shape=state.viewer.addShape({clickable:true,callback:()=>selectPosition(p,false)});
     cats.forEach((key,i)=>{
@@ -85,19 +85,120 @@ function addOverlapMarkers(positions) {
 }
 function confidenceColor(pos) {
   const n = state.data.model.plddt[pos-1];
+  if (!Number.isFinite(n)) return '#d0d4d8';
   return n >= 90 ? '#345eac' : n >= 70 ? '#71c7cf' : n >= 50 ? '#ebc95c' : '#e79958';
+}
+// Distinct color bands, ordered from low to high agreement; gray marks unavailable coverage.
+const CONSERVATION_BANDS = [
+  {color:'#440154', label:'0–<20%'},
+  {color:'#3b528b', label:'20–<40%'},
+  {color:'#21918c', label:'40–<60%'},
+  {color:'#e76f00', label:'60–<80%'},
+  {color:'#fde725', label:'80–100%'}
+];
+function agreementColor(score) {
+  return CONSERVATION_BANDS[Math.min(4, Math.max(0, Math.floor(score*5)))].color;
+}
+function conservationColor(position, requireFullCoverage) {
+  const row=state.conservation?.positions[position-1];
+  if (!row || row.score===null || (requireFullCoverage && row.observed<row.total)) return '#d0d4d8';
+  return agreementColor(row.score);
+}
+function dimZoomPosition(position) {
+  return state.zoomHasVisible && $('dim-zoom').checked && !state.zoomSet.has(position);
 }
 function residueColor(atom) {
   const p = humanPos(atom);
   if (!p) return '#b0b8c0';
+  if (dimZoomPosition(p)) return '#a9afb5';
   if ($('mode').value === 'variants') return positionColor(p);
-  if ($('mode').value === 'split') return SPLIT_COLORS[state.split.positions[p]] || '#d0d4d8';
+  if ($('mode').value === 'conservation') return conservationColor(p,$('full-coverage').checked);
+  if ($('mode').value === 'split') return SPLIT_COLORS[state.split?.positions[p]] || '#d0d4d8';
   return state.key === 'af' ? confidenceColor(p) : '#667788';
 }
 function legend() {
   const mode = $('mode').value;
-  let entries = mode === 'split' ? Object.entries(SPLIT_LABELS).map(([k,v])=>[SPLIT_COLORS[k],v]).concat([['#d0d4d8','No labelled reference assignment']]) : mode === 'confidence' && state.key === 'af' ? [['#345eac','Very high ≥90'],['#71c7cf','Confident 70–90'],['#ebc95c','Low 50–70'],['#e79958','Very low <50']] : mode === 'confidence' ? [['#667788','Experimental BRCA1'],['#b0b8c0','Binding partner']] : Object.entries(LABELS).filter(([k])=>state.selectedCategories.has(k)).map(([k,v])=>[PALETTE[k],v]).concat([['#d0d4d8','No match / overlap']]);
-  $('legend').innerHTML = entries.map(([color,name])=>`<span><i style="background:${color}"></i>${name}</span>`).join('') + (mode==='variants' ? '<span>Multiple colored dots = multiple selected classifications at one position</span>' : '');
+  let entries, explanation='';
+  if (mode==='conservation') {
+    entries=CONSERVATION_BANDS.map(band=>[band.color,band.label]);
+    entries.push(['#d0d4d8', $('full-coverage').checked ? 'Unavailable / incomplete coverage' : 'Unavailable']);
+    explanation=$('full-coverage').checked ? 'Exploratory reference agreement; incomplete coverage is gray.' : 'Exploratory reference agreement; some colors use incomplete coverage.';
+  } else if (mode==='split') {
+    entries=Object.entries(SPLIT_LABELS).map(([k,v])=>[SPLIT_COLORS[k],v]).concat([['#d0d4d8','No labelled reference assignment']]);
+  } else if (mode==='confidence') {
+    entries=state.key==='af' ? [['#345eac','Very high ≥90'],['#71c7cf','Confident 70–90'],['#ebc95c','Low 50–70'],['#e79958','Very low <50']] : [['#667788','Experimental BRCA1'],['#b0b8c0','Binding partner']];
+  } else {
+    entries=Object.entries(LABELS).filter(([k])=>state.selectedCategories.has(k)).map(([k,v])=>[PALETTE[k],v]).concat([['#d0d4d8','No match / overlap']]);
+    explanation='Multiple colored dots = multiple selected classifications at one position';
+  }
+  if (state.zoomHasVisible && $('dim-zoom').checked) entries.push(['#a9afb5','Outside zoom focus']);
+  if (state.position) entries.push(['#d414b3','Selected residue']);
+  $('legend').innerHTML = entries.map(([color,name])=>`<span><i style="background:${color}"></i>${name}</span>`).join('') + (explanation ? `<span>${explanation}</span>` : '');
+}
+// A screen column represents a position or a group of adjacent positions.
+function trackColumnRange(x, width, start, end) {
+  const count=end-start+1;
+  const a=start+Math.floor(x*count/width);
+  return [a, Math.max(a, start+Math.floor((x+1)*count/width)-1)];
+}
+// Preserve mixed selection boundaries when several residues share one screen column.
+function trackDimmingFraction(start,end,ranges) {
+  const covered=ranges.reduce((sum,[a,b])=>sum+Math.max(0,Math.min(end,b)-Math.max(start,a)+1),0);
+  return 1-Math.min(1,covered/(end-start+1));
+}
+function setTrackWindow(start,end) {
+  state.trackStart=Math.max(1,start); state.trackEnd=Math.min(1863,end);
+  drawTracks();
+}
+function focusTracks(start,end=start) {
+  const padding=Math.max(10, Math.ceil((end-start+1)*0.1));
+  setTrackWindow(start-padding,end+padding);
+}
+function trackLegend(entries) {
+  return entries.map(([color,label])=>`<span class="key-item"><i style="background:${color}"></i>${label}</span>`).join('');
+}
+function drawTracks() {
+  if (!state.data) return;
+  const start=state.trackStart, end=state.trackEnd, ranges=selectedRanges();
+  $('track-window').textContent=`Positions ${start}–${end}`;
+  $('track-start').textContent=start; $('track-end').textContent=end;
+  const kinds=['conservation','confidence','clinvar'];
+  for (const kind of kinds) {
+    const canvas=$(`track-${kind}`), box=canvas.getBoundingClientRect();
+    const width=Math.max(1, Math.floor(box.width-2)), height=kind==='clinvar'?25:16;
+    canvas.width=width; canvas.height=height;
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle=kind==='clinvar'?'#f4f5f6':'#d0d4d8'; ctx.fillRect(0,0,width,height);
+    for (let x=0; x<width; x++) {
+      const [a,b]=trackColumnRange(x,width,start,end);
+      if (kind==='clinvar') {
+        const cats=new Set();
+        for (let p=a;p<=b;p++) for (const cat of positionCategories(p)) cats.add(cat);
+        Object.keys(PALETTE).forEach((key,i)=>{if(cats.has(key)){ctx.fillStyle=PALETTE[key];ctx.fillRect(x,i*5,1,5);}});
+      } else {
+        const colors=new Set();
+        for (let p=a;p<=b;p++) colors.add(kind==='conservation' ? conservationColor(p,$('full-coverage').checked) : confidenceColor(p));
+        const stripes=[...colors];
+        stripes.forEach((color,i)=>{const top=Math.floor(i*height/stripes.length), bottom=Math.floor((i+1)*height/stripes.length);ctx.fillStyle=color;ctx.fillRect(x,top,1,bottom-top);});
+      }
+      const dim=trackDimmingFraction(a,b,ranges);
+      if (dim>0) {ctx.fillStyle=`rgba(104, 112, 120, ${0.6*dim})`;ctx.fillRect(x,0,1,height);}
+    }
+    if (state.position>=start && state.position<=end) {
+      const x=Math.floor((state.position-start)/(end-start+1)*width);
+      ctx.fillStyle='#111'; ctx.fillRect(x,0,1,height);
+    }
+  }
+  document.querySelector('.conservation-key').innerHTML=trackLegend(CONSERVATION_BANDS.map(b=>[b.color,b.label]));
+  document.querySelector('.confidence-key').innerHTML=trackLegend([['#345eac','≥90'],['#71c7cf','70–<90'],['#ebc95c','50–<70'],['#e79958','<50']]);
+  document.querySelector('.clinvar-key').innerHTML=trackLegend(Object.entries(LABELS).map(([k,v])=>[PALETTE[k],v]));
+}
+function inspectTrack(event) {
+  const box=event.currentTarget.getBoundingClientRect(), width=Math.max(1,Math.floor(box.width-2));
+  const x=Math.min(width-1,Math.max(0,Math.floor((event.clientX-box.left-1)/width*width)));
+  const [start,end]=trackColumnRange(x,width,state.trackStart,state.trackEnd);
+  if (start===end) selectPosition(start,true);
+  else focusTracks(start,end);
 }
 function selectedRanges() {
   const ranges = [...state.selectedRegions].flatMap(key => REGIONS[key]);
@@ -180,6 +281,32 @@ function clearZoomStatus() {
   $('zoom-status').textContent='';
   $('zoom-status').classList.remove('warning');
 }
+function renderZoomList() {
+  const panel=$('zoom-details'), list=$('zoom-list');
+  panel.hidden=state.zoomPositions.length<2;
+  if (panel.hidden) { list.replaceChildren(); return; }
+  $('zoom-list-count').textContent=`${state.zoomPositions.length} residues`;
+  const fragment=document.createDocumentFragment();
+  for (const p of state.zoomPositions) {
+    const button=document.createElement('button'); button.type='button';
+    button.dataset.zoomPosition=p;
+    button.setAttribute('aria-pressed',String(state.position===p));
+    const name=document.createElement('strong'); name.textContent=`${state.data.model.sequence[p-1]}${p}`;
+    const status=document.createElement('span');
+    status.textContent=!state.model ? 'Structure unavailable' : !state.available.has(p) ? 'Not in structure' : !isSelected(p) ? 'Hidden by region' : '';
+    button.append(name,status); fragment.appendChild(button);
+  }
+  list.replaceChildren(fragment);
+}
+function updateZoomListSelection() {
+  $('zoom-list').querySelectorAll('button[data-zoom-position]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.zoomPosition)===state.position)));
+}
+function clearZoomFocus() {
+  state.zoomPositions=[]; state.zoomSet=new Set(); state.zoomHasVisible=false; state.position=null;
+  $('clear-zoom').hidden=true; $('dim-zoom').disabled=true; $('zoom-residues').value='';
+  $('details').innerHTML='<p class="empty">Click a residue or zoom to a single position to view its ClinVar records.</p>';
+  clearZoomStatus(); renderZoomList(); redraw();
+}
 function zoomToPositions(input) {
   const status=$('zoom-status');
   let positions;
@@ -190,6 +317,11 @@ function zoomToPositions(input) {
     status.classList.add('warning');
     return;
   }
+  state.zoomPositions=positions; state.zoomSet=new Set(positions);
+  $('dim-zoom').disabled=false; $('clear-zoom').hidden=false;
+  if (positions.length===1) selectPosition(positions[0],false);
+  else { state.position=null; $('details').innerHTML='<p class="empty">Choose a zoomed residue to view its details.</p>'; redraw(); }
+  renderZoomList();
   const missing=positions.filter(p=>!state.available.has(p));
   const hidden=positions.filter(p=>state.available.has(p) && !isSelected(p));
   const visible=positions.filter(p=>state.available.has(p) && isSelected(p));
@@ -206,7 +338,7 @@ function zoomToPositions(input) {
   status.classList.toggle('warning',notes.length>0);
 }
 function updateSelection() {
-  clearZoomStatus(); drawSelection(); redraw(); showRangeStatus(); if (state.position) showDetails();
+  clearZoomStatus(); drawSelection(); redraw(); showRangeStatus(); renderZoomList(); if (state.position) showDetails();
 }
 function applyRange(start, end) {
   if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1 || end > 1863 || start > end) {
@@ -222,14 +354,16 @@ function applyRange(start, end) {
 function redraw() {
   if (!state.model) return;
   const s = STRUCTURES[state.key], visible = visiblePositions(), resi = visible.map(structurePos);
+  state.zoomHasVisible=visible.some(p=>state.zoomSet.has(p));
+  if (state.selectedLabel) {state.viewer.removeLabel(state.selectedLabel);state.selectedLabel=null;}
   clearOverlapMarkers();
   state.viewer.setStyle({}, {});
   state.viewer.setClickable({chain:s.chain},false,()=>{});
   if (resi.length) {
     state.viewer.setStyle({chain:s.chain, resi}, {cartoon:{colorfunc:residueColor}});
-    if ($('mode').value==='split') {
+    if ($('mode').value==='split' && state.split) {
       for (const [set,color] of Object.entries(SPLIT_COLORS)) {
-        const assigned=visible.filter(p=>state.split.positions[p]===set).map(structurePos);
+        const assigned=visible.filter(p=>state.split.positions[p]===set && !dimZoomPosition(p)).map(structurePos);
         if (assigned.length) state.viewer.addStyle({chain:s.chain,resi:assigned,atom:'CA'},{sphere:{radius:0.8,color}});
       }
     }
@@ -237,28 +371,58 @@ function redraw() {
     if (resi.length === 1) state.viewer.addStyle({chain:s.chain, resi, atom:'CA'}, {sphere:{radius:1.1,colorfunc:residueColor}});
     state.viewer.setClickable({chain:s.chain, resi},true, atom=>{const pos=humanPos(atom);if(pos) selectPosition(pos,false);});
   }
-  if ($('mode').value==='variants' && resi.length) addOverlapMarkers(visible);
+  if (resi.length && ($('mode').value==='variants' || $('show-clinvar-markers').checked)) addOverlapMarkers(visible,$('show-clinvar-markers').checked);
   if (s.partner && $('partners').checked) state.viewer.setStyle({chain:s.partner},{cartoon:{color:'#b0b8c0'},stick:{radius:0.12,color:'#b0b8c0'}});
-  if (state.position && visible.includes(state.position)) state.viewer.addStyle({chain:s.chain,resi:structurePos(state.position),atom:'CA'}, {sphere:{radius:1.1,color:'#f4d168'}});
+  if (state.position && visible.includes(state.position)) {
+    const selection={chain:s.chain,resi:structurePos(state.position),atom:'CA'};
+    state.viewer.addStyle(selection, {sphere:{radius:1.3,color:'#d414b3'}});
+    const atom=state.model.selectedAtoms(selection)[0];
+    if (atom) state.selectedLabel=state.viewer.addLabel(`${state.data.model.sequence[state.position-1]}${state.position}`, {position:{x:atom.x,y:atom.y,z:atom.z},fontColor:'white',backgroundColor:'#26232b',backgroundOpacity:0.95,borderColor:'#d414b3',borderThickness:2,fontSize:16,inFront:true});
+  }
   state.viewer.render();
   legend();
   const summary=$('split-summary');
   summary.hidden=$('mode').value!=='split';
-  if (!summary.hidden) {
+  if (!summary.hidden && state.split) {
     const counts={train:0,validation:0,test:0};
     for (const p of visible) if (state.split.positions[p]) counts[state.split.positions[p]]++;
     summary.textContent=`Proposal pending team approval · labelled reference positions visible: ${counts.train} train, ${counts.validation} validation, ${counts.test} test. Colors do not assign prediction targets. Classification filters do not change this overlay.`;
   }
   updateFilterSummary();
+  drawTracks();
 }
 function safe(t) { const span=document.createElement('span');span.textContent=t || '';return span.innerHTML; }
+function conservationPanel(position) {
+  const row=state.conservation?.positions[position-1];
+  if (!row) return `<p class="conservation-summary">Exploratory conservation: unavailable.</p>`;
+  const identity=row.observed ? `${(100*row.score).toFixed(1)}% agreement (${row.matches}/${row.observed} match)` : 'unavailable';
+  const coverage=`${row.observed}/${row.total} sequences observed`;
+  const reason=row.ambiguous ? ` · ${row.gaps} gaps, ${row.ambiguous} ambiguous` : ` · ${row.gaps} gaps`;
+  return `<p class="conservation-summary"><strong>Exploratory conservation:</strong> ${identity} · ${coverage}${reason}. Position-level evidence, not a variant classification.</p>`;
+}
+function validConservation(data, sequence) {
+  if (!Array.isArray(data.positions) || data.positions.length !== sequence.length) return false;
+  return data.positions.every((r,i)=>r.position===i+1 && r.reference===sequence[i] &&
+    [r.matches,r.observed,r.total,r.gaps,r.ambiguous].every(Number.isInteger) &&
+    r.total>0 && r.matches>=0 && r.matches<=r.observed && r.observed<=r.total &&
+    r.gaps>=0 && r.ambiguous>=0 && r.observed+r.gaps+r.ambiguous===r.total &&
+    (r.observed===0 ? r.score===null : typeof r.score==='number' && Math.abs(r.score-r.matches/r.observed)<1e-10));
+}
+async function loadConservation() {
+  try {
+    const response=await fetch('conservation.json', {cache:'no-cache'});
+    if (!response.ok) return;
+    const data=await response.json();
+    if (validConservation(data,state.data.model.sequence)) state.conservation=data;
+  } catch (_) { /* Other viewer features remain usable without conservation data. */ }
+}
 function showDetails() {
   const p = state.position;
   if (!p) return;
   const records = matchingRecords(p), all = state.byPos.get(p) || [], aa=state.data.model.sequence[p-1];
   let note = '';
-  const split = state.split && state.split.positions[p];
-  if ($('mode').value==='split') note = `<p class="split-summary">Proposed labelled-reference assignment: <strong>${split ? SPLIT_LABELS[split] : 'none at this position'}</strong>. This does not assign other variants at the residue.</p>`;
+  const split=state.split?.positions[p];
+  if ($('mode').value==='split') note=`<p class="split-summary">Proposed labelled-reference assignment: <strong>${split ? SPLIT_LABELS[split] : 'none at this position'}</strong>. This does not assign other variants at the residue.</p>`;
   if (!state.available.has(p)) note+='<p class="warning">This residue is not represented in the selected structure. Switch to full-length AlphaFold to see it.</p>';
   else if (!isSelected(p)) note+='<p class="warning">This residue is outside the selected display regions. Change the selection to see it in the structure.</p>';
   if (state.key==='mouse' && state.available.has(p)) {
@@ -266,11 +430,12 @@ function showDetails() {
     note += `<p class="warning">Mouse homolog: construct residue ${p-1379}${diff[p] ? ` is ${diff[p]}, while human is ${aa}` : ' matches the human reference amino acid'}. Human variant records are shown for comparison, not as a mouse mutation structure.</p>`;
   }
   const list = records.map(row=>`<tr><td><strong>${safe(row.aa_ref)}${p}${safe(row.aa_alt)}</strong><small>${safe(row.hgvs_c)}<br>${safe(row.hgvs_p)}</small></td><td>${safe(row.germline_classification || 'Not classified')}<small>${safe(row.review_status || 'Review status unavailable')}</small></td><td><a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/clinvar/variation/${encodeURIComponent(row.variation_id)}/">${safe(row.variation_id)}</a></td></tr>`).join('');
-  $('details').innerHTML=`<div class="res-header"><h3>${safe(aa)}${p}</h3> <span class="small">Human reference residue</span><p class="small">${records.length} matching record${records.length===1?'':'s'} · ${all.length} total at this position</p></div>${note}<div class="records">${list ? `<table><thead><tr><th scope="col">Variant</th><th scope="col">Classification</th><th scope="col">ClinVar</th></tr></thead><tbody>${list}</tbody></table>` : '<p class="no-records">No records match the current filter.</p>'}</div>`;
+  const confidence=state.data.model.plddt[p-1];
+  $('details').innerHTML=`<div class="res-header"><h3>${safe(aa)}${p}</h3> <span class="small">Human reference residue</span><p class="small">${records.length} matching record${records.length===1?'':'s'} · ${all.length} total at this position</p></div>${note}<div class="records">${list ? `<table><thead><tr><th scope="col">Variant</th><th scope="col">Classification</th><th scope="col">ClinVar</th></tr></thead><tbody>${list}</tbody></table>` : '<p class="no-records">No records match the current filter.</p>'}</div>${conservationPanel(p)}<p class="conservation-summary"><strong>Human AlphaFold confidence:</strong> ${Number.isFinite(confidence) ? confidence.toFixed(1) + ' pLDDT' : 'unavailable'}. This is model confidence, not pathogenicity.</p>`;
 }
 function selectPosition(p, zoom=true) {
   if (!Number.isInteger(p) || p<1 || p>1863) return;
-  state.position=p; $('position').value=p; redraw(); showDetails();
+  state.position=p; redraw(); showDetails(); updateZoomListSelection();
   if (zoom && state.available.has(p) && isSelected(p)) {state.viewer.zoomTo({chain:STRUCTURES[state.key].chain,resi:structurePos(p),expand:12},700);state.viewer.render();}
 }
 async function sha256(text) {
@@ -283,6 +448,7 @@ async function loadStructure(key) {
   clearZoomStatus();
   $('viewer-status').textContent='Loading and verifying structure…';$('range-status').textContent='Checking coverage for selected structure…';$('range-status').classList.remove('warning');$('view-title').textContent=s.title.toUpperCase();$('structure-info').innerHTML=s.info;
   $('partners').disabled=!s.partner; $('mode').querySelector('option[value="confidence"]').textContent=key==='af'?'Model confidence':'Structure / partners';
+  if(state.selectedLabel){state.viewer.removeLabel(state.selectedLabel);state.selectedLabel=null;}
   clearOverlapMarkers();state.viewer.removeAllModels();state.viewer.render();updateFilterSummary();if(state.position)showDetails();
   try {
     const response=await fetch(s.url);if(!response.ok)throw new Error(`Structure download failed (HTTP ${response.status}).`);
@@ -292,14 +458,15 @@ async function loadStructure(key) {
     const atoms=state.model.selectedAtoms({chain:s.chain,atom:'CA'});
     for(const atom of atoms){const p=humanPos(atom);if(p)state.available.add(p);}
     if(state.available.size!==s.last-s.first+1)throw new Error(`Expected ${s.last-s.first+1} mapped residues, found ${state.available.size}. Check chain numbering before use.`);
-    redraw();showRangeStatus();focusRange();$('viewer-status').textContent='';if(state.position)showDetails();
-  } catch(e) {if(ticket!==state.loadId)return;state.viewer.removeAllModels();state.model=null;state.available.clear();state.viewer.render();$('viewer-status').textContent=`Unable to display this structure: ${e.message}`;$('range-status').textContent='Structure coverage unavailable.';if($('mode').value==='split')$('split-summary').textContent='Visible split positions unavailable because the structure could not be loaded.';if(state.position)showDetails();}
+    redraw();showRangeStatus();focusRange();renderZoomList();$('viewer-status').textContent='';if(state.position)showDetails();
+  } catch(e) {if(ticket!==state.loadId)return;state.viewer.removeAllModels();state.model=null;state.available.clear();state.viewer.render();$('viewer-status').textContent=`Unable to display this structure: ${e.message}`;$('range-status').textContent='Structure coverage unavailable.';if($('mode').value==='split')$('split-summary').textContent='Visible split positions unavailable because the structure could not be loaded.';renderZoomList();if(state.position)showDetails();}
 }
 async function init() {
   if(!window.$3Dmol){$('viewer-status').textContent='3D viewer library could not load. Check your internet connection and reload.';return;}
   try {
     const response=await fetch('variants.json');if(!response.ok)throw new Error('Prepared variants.json is missing. Follow viewer/README.md.');
     state.data=await response.json();
+    await loadConservation();
     for(const row of state.data.variants){if(!state.byPos.has(row.aa_pos))state.byPos.set(row.aa_pos,[]);state.byPos.get(row.aa_pos).push(row);}
     try {
       const response=await fetch('split.json?v=8aa654a');if(!response.ok)throw new Error('Split data unavailable');
@@ -309,11 +476,14 @@ async function init() {
     } catch(e) {
       const option=$('mode').querySelector('option[value="split"]'); option.disabled=true; option.textContent='Proposed data split unavailable';
     }
-    state.viewer=$3Dmol.createViewer($('viewer'),{backgroundColor:'#f4f5f6',antialias:true});
+    state.viewer=$3Dmol.createViewer($('viewer'),{backgroundColor:'#f4f5f6',antialias:true,disableFog:true});
     if(!state.viewer)throw new Error('WebGL is unavailable in this browser.');
     $('structure').addEventListener('change',e=>loadStructure(e.target.value));
-    $('mode').addEventListener('change',()=>{redraw();if(state.position)showDetails();});document.querySelectorAll('input[name=classification]').forEach(input=>input.addEventListener('change',()=>{state.selectedCategories=new Set([...document.querySelectorAll('input[name=classification]:checked')].map(box=>box.value));redraw();if(state.position)showDetails();}));$('partners').addEventListener('change',()=>{redraw();showRangeStatus();});
-    $('search-form').addEventListener('submit',e=>{e.preventDefault();selectPosition(Number($('position').value));});
+    $('mode').addEventListener('change',()=>{redraw();if(state.position)showDetails();});$('show-clinvar-markers').addEventListener('change',redraw);$('dim-zoom').addEventListener('change',redraw);$('full-coverage').addEventListener('change',redraw);document.querySelectorAll('input[name=classification]').forEach(input=>input.addEventListener('change',()=>{state.selectedCategories=new Set([...document.querySelectorAll('input[name=classification]:checked')].map(box=>box.value));redraw();if(state.position)showDetails();}));$('partners').addEventListener('change',()=>{redraw();showRangeStatus();});
+    document.querySelectorAll('.evidence-row canvas').forEach(canvas=>canvas.addEventListener('click',inspectTrack));
+    $('track-reset').addEventListener('click',()=>setTrackWindow(1,1863));
+    $('clear-zoom').addEventListener('click',clearZoomFocus);
+    $('zoom-list').addEventListener('click',event=>{const button=event.target.closest('button[data-zoom-position]');if(button)selectPosition(Number(button.dataset.zoomPosition));});
     $('zoom-form').addEventListener('submit',e=>{e.preventDefault();zoomToPositions($('zoom-residues').value);});
     $('zoom-residues').addEventListener('input',clearZoomStatus);
     $('reset').addEventListener('click',focusRange);
@@ -336,7 +506,7 @@ async function init() {
     track.addEventListener('pointerup',event=>{if(dragStart===null)return;const p=point(event);applyRange(Math.min(dragStart,p),Math.max(dragStart,p));dragStart=null;});
     track.addEventListener('pointercancel',()=>{dragStart=null;drawSelection();});
     drawSelection();
-    window.addEventListener('resize',()=>state.viewer.resize());
+    window.addEventListener('resize',()=>{state.viewer.resize();drawTracks();});
     await loadStructure('af');
   } catch(e){$('viewer-status').textContent=`Unable to start viewer: ${e.message}`;}
 }
