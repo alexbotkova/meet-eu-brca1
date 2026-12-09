@@ -22,6 +22,9 @@ function viewerContext() {
   vm.runInContext(source.replace(/\ninit\(\);\s*$/, ''), context);
   vm.runInContext(`
     state.model = {};
+    state.selectionCalls = [];
+    redraw=()=>{};renderZoomList=()=>{};
+    selectPosition = (p, zoom) => state.selectionCalls.push({p, zoom});
     state.viewer = {
       calls: [],
       zoomTo(selection) { this.calls.push(selection); },
@@ -75,4 +78,43 @@ test('maps human positions to mouse structure numbering and leaves camera unchan
   vm.runInContext("zoomToPositions('1, 2')", context);
   assert.equal(vm.runInContext('state.viewer.calls.length', context), 1);
   assert.match(status.textContent, /camera was not moved/);
+});
+
+
+test('single position opens details even if hidden or missing, ranges do not select one', () => {
+  const {context} = viewerContext();
+  vm.runInContext(`
+    state.key = 'ring';
+    state.available = new Set([61, 62]);
+    state.customRange = [62, 62];
+    zoomToPositions('61');
+    zoomToPositions('64');
+    zoomToPositions('61-62');
+  `, context);
+  const calls = JSON.parse(vm.runInContext('JSON.stringify(state.selectionCalls)', context));
+  assert.deepEqual(calls, [{p:61, zoom:false}, {p:64, zoom:false}]);
+});
+
+test('zooming to single and multiple residues leaves the track range unchanged', () => {
+  const {context} = viewerContext();
+  vm.runInContext(`
+    state.trackStart=400; state.trackEnd=600;
+    state.available=new Set([61,62,63,64]);
+    zoomToPositions('61');
+    zoomToPositions('62-64');
+  `, context);
+  assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify([state.trackStart,state.trackEnd])',context)), [400,600]);
+});
+
+test('selecting a residue leaves the track range unchanged', () => {
+  const context = vm.createContext({});
+  const source = fs.readFileSync(path.join(__dirname, '../viewer/app.js'), 'utf8');
+  vm.runInContext(source.replace(/\ninit\(\);\s*$/, ''), context);
+  vm.runInContext(`
+    state.trackStart=1;state.trackEnd=1863;
+    redraw=()=>{};showDetails=()=>{};updateZoomListSelection=()=>{};
+    selectPosition(733,false);
+  `,context);
+  assert.equal(vm.runInContext('state.position',context),733);
+  assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify([state.trackStart,state.trackEnd])',context)),[1,1863]);
 });

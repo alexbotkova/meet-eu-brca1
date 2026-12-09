@@ -1,6 +1,6 @@
 # Project progress
 
-Last updated: 2026-12-01. This is a shared summary of verified work, not an automatic record of everything each person has done. Check linked Jira issues, branches and pull requests for current status. Add a short dated entry after substantive work and link to evidence; do not attribute or mark work complete without confirmation.
+Last updated: 2026-12-09. This is a shared summary of verified work, not an automatic record of everything each person has done. Check linked Jira issues, branches and pull requests for current status. Add a short dated entry after substantive work and link to evidence; do not attribute or mark work complete without confirmation.
 
 ## Current status
 
@@ -11,6 +11,36 @@ Last updated: 2026-12-01. This is a shared summary of verified work, not an auto
 - **Baselines, classifier and final predictions:** no implementation or results are included in this initial copy; confirm team status before making claims about work elsewhere.
 
 ## Recent work
+
+### 2026-12-09 — Explorer recovery and integration preview
+
+- **Work:** Restored the supplied alignment after checking its recorded SHA-256, regenerated the exploratory conservation data, and prepared the recovered explorer alongside the proposed split overlay from main.
+- **Evidence:** [viewer](viewer/README.md), [conservation preparation](scripts/prepare_conservation.py), [split mapping](scripts/prepare_viewer_split.py), and viewer interaction tests.
+- **Next / blockers:** Review the integrated viewer; verify the alignment's origin, quality and redistribution rights before publication. Conservation remains exploratory and the split remains a proposal.
+
+### 2026-12-06 — Evidence track layout
+
+- **Work:** Restored full-width conservation, AlphaFold confidence and ClinVar evidence tracks above the structure and placed region controls beside the structure on wider screens.
+- **Evidence:** [viewer layout](viewer/index.html), [styles](viewer/styles.css) and [interaction instructions](viewer/README.md#interactions).
+- **Next / limitations:** Review the layout with the team; the exploratory conservation limitations remain.
+
+### 2026-12-02 — Zoom focus and residue list
+
+- **Work:** Added a contrasting labeled selected-residue marker, optional gray-out of the 3D structure outside the requested zoom positions, and a scrollable list of all residues in a zoomed range.
+- **Evidence:** [viewer interaction instructions](viewer/README.md#interactions), [viewer implementation](viewer/app.js), and [zoom-focus tests](tests/test_zoom_focus.js).
+- **Next / limitations:** Review the display with the team. Gray-out is a visual aid, not a biological classification; the exploratory conservation and coiled-coil boundary limitations remain.
+
+### 2026-12-02 — Disordered-region navigation
+
+- **Work:** Renamed the viewer's middle-region preset to Disordered region and excluded the displayed coiled-coil and candidate helix ranges, retaining their separate controls.
+- **Evidence:** [viewer instructions](viewer/README.md#interactions), [region selection tests](tests/test_viewer_regions.js), and [structure notes](Docs/BRCA1_STRUCTURE_NOTES.md).
+- **Next / limitations:** These are navigation presets, not residue-level disorder annotations. The course data's coiled-coil range extends to 1424, while the viewer exclusion ends at 1420; reconcile boundaries before interpreting the preset biologically.
+
+### 2026-12-02 — Exploratory conservation preview (KAN-29)
+
+- **Work:** Prepared a reproducible, unweighted reference-agreement preview from eight sequences annotated as mammalian BRCA1 homologs, and added a five-band conservation coloring mode with an optional full-coverage filter and a compact score and coverage readout to the viewer. Added aligned human-position tracks below the region bar for conservation, AlphaFold confidence and selected ClinVar categories, with translucent masking of unselected regions, track navigation independent of 3D zoom, optional 3D ClinVar markers and collapsible filters. Single-position zoom also opens residue details. This is exploratory position-level evidence, not variant classification or the validated KAN-11 dataset.
+- **Evidence:** [method and regeneration instructions](viewer/README.md#exploratory-conservation-kan-29), [generator](scripts/prepare_conservation.py), [input and sequence selection](analysis/conservation/), and [viewer data](viewer/conservation.json).
+- **Next / blockers:** Confirm alignment origin and redistribution permission; review sequence selection and alignment quality with KAN-11 before relying on or publishing the scores.
 
 ### 2026-12-01 — Proposed split overlay in the protein explorer
 
